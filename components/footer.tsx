@@ -182,8 +182,8 @@ export default function Footer() {
                   { href: "/service", label: "Startup Pitch Templates" },
                   { href: "/service", label: "Growth Frameworks" },
                 ].map((link, index) => (
-                  <motion.li key={link.href} variants={itemVariants}>
-                    <Link href={link.href}>
+                  <motion.li key={link.label} variants={itemVariants}>
+                    <Link href={link.label}>
                       <motion.span
                         className="text-sm text-[#9A9FA0] hover:text-white transition-colors"
                         variants={linkVariants}
