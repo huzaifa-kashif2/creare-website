@@ -2,7 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { motion, useInView } from "framer-motion"
+// Imported Variants type to satisfy the cubic-bezier type restrictions
+import { motion, useInView, Variants } from "framer-motion"
 import { useRef } from "react"
 
 interface ServiceCardProps {
@@ -16,8 +17,8 @@ const ServiceCard = ({ icon, title, description, index = 0 }: ServiceCardProps) 
   const cardRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(cardRef, { once: true, amount: 0.2 })
 
-  // Core Animation Variants Setup
-  const cardVariants = {
+  // Explicitly typed as Variants to pass the strict numeric tuple check
+  const cardVariants: Variants = {
     hidden: {
       opacity: 0,
       y: 40,
@@ -28,14 +29,15 @@ const ServiceCard = ({ icon, title, description, index = 0 }: ServiceCardProps) 
       transition: {
         duration: 0.5,
         delay: index * 0.08,
-        ease: [0.215, 0.610, 0.355, 1.000], // Premium cubic-bezier easeOut
+        ease: [0.215, 0.61, 0.355, 1], // Now safely resolved as a 4-element tuple
         staggerChildren: 0.1,
         delayChildren: 0.1,
       },
     },
   }
 
-  const childVariants = {
+  // Explicitly typed as Variants for clean sub-component orchestration
+  const childVariants: Variants = {
     hidden: { opacity: 0, y: 15 },
     visible: {
       opacity: 1,
@@ -115,4 +117,4 @@ const ServiceCard = ({ icon, title, description, index = 0 }: ServiceCardProps) 
   )
 }
 
-export default ServiceCard
+export default ServiceCard;

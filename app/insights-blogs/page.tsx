@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Header from "@/components/header";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, Variants } from "framer-motion";
 import Image from "next/image";
 import FeaturedPost from "./featured-post";
 import BlogSection from "./filter-blog";
@@ -15,7 +15,8 @@ export default function BlogPage() {
   const { scrollY } = useScroll();
   const yParallax = useTransform(scrollY, [0, 700], [0, 220]);
 
-  const fadeIn = {
+  // Explicitly typing variants handles the cubic-bezier array array-to-tuple inference mismatch
+  const fadeIn: Variants = {
     hidden: { opacity: 0, y: 25 },
     visible: {
       opacity: 1,
@@ -27,7 +28,7 @@ export default function BlogPage() {
     },
   };
 
-  const staggerContainer = {
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,

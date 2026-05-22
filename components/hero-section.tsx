@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image, { StaticImageData } from "next/image";
-import { motion } from "framer-motion";
+// Imported Variants type to enforce Framer Motion configuration signatures
+import { motion, Variants } from "framer-motion";
 
 interface HeroSectionProps {
   label?: string;
@@ -24,8 +25,8 @@ export default function CommonHeroSection({
   reverse = false,
 }: HeroSectionProps) {
   
-  // Clean stagger-ready container orchestrating children entries
-  const containerVariants = {
+  // Explicitly typed as Variants to manage inner structural configurations
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -36,7 +37,8 @@ export default function CommonHeroSection({
     },
   };
 
-  const textItemVariants = {
+  // Explicitly typed as Variants to pass the fixed cubic-bezier tuple validation
+  const textItemVariants: Variants = {
     hidden: { opacity: 0, y: 25 },
     visible: {
       opacity: 1,
@@ -45,7 +47,8 @@ export default function CommonHeroSection({
     },
   };
 
-  const imageVariants = {
+  // Explicitly typed as Variants to pass the fixed cubic-bezier tuple validation
+  const imageVariants: Variants = {
     hidden: { opacity: 0, scale: 0.96, x: reverse ? -30 : 30 },
     visible: {
       opacity: 1,

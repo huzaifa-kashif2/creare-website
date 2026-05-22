@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import Link from "next/link";
 import CountUp from "react-countup";
@@ -9,24 +9,24 @@ import CountUp from "react-countup";
 export default function OurMission() {
   const [activeTab, setActiveTab] = useState("mission");
 
-  // Premium Animation Orchestrations
-  const tabVariants = {
+  // Explicitly typing variants removes the index signature type mismatch
+  const tabVariants: Variants = {
     inactive: { opacity: 0.5, scale: 0.98 },
     active: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25 } },
   };
 
-  const contentVariants = {
+  const contentVariants: Variants = {
     hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
     visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
     exit: { opacity: 0, y: -15, filter: "blur(4px)", transition: { duration: 0.25, ease: "easeInOut" } },
   };
 
-  const cardContainerVariants = {
+  const cardContainerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
   };
 
-  const cardItemVariants = {
+  const cardItemVariants: Variants = {
     hidden: { opacity: 0, y: 20, scale: 0.98 },
     visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22 } },
   };

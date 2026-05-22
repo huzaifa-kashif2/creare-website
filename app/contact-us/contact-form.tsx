@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, Variants } from "framer-motion";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
@@ -57,8 +57,8 @@ export default function Contact() {
     }
   };
 
-  // High-performance container orchestrations
-  const containerVariants = {
+  // Explicitly typed as Variants to prevent internal string mismatch errors
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -66,7 +66,7 @@ export default function Contact() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30, filter: "blur(4px)" },
     visible: {
       opacity: 1,

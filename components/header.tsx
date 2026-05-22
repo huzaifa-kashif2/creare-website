@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, Variants } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -70,7 +70,8 @@ export default function Header() {
     { href: "/careers", label: "Careers" },
   ];
 
-  const headerVariants = {
+  // Explicitly typed as Variants
+  const headerVariants: Variants = {
     transparent: { 
       backgroundColor: "rgba(6, 27, 49, 0)", 
       backdropFilter: "blur(0px)",
@@ -87,7 +88,8 @@ export default function Header() {
     },
   };
 
-  const dropdownVariants = {
+  // Explicitly typed as Variants
+  const dropdownVariants: Variants = {
     hidden: { opacity: 0, y: 15, scale: 0.95 },
     visible: { 
       opacity: 1, 
@@ -97,7 +99,8 @@ export default function Header() {
     },
   };
 
-  const mobileMenuVariants = {
+  // Explicitly typed as Variants
+  const mobileMenuVariants: Variants = {
     hidden: { opacity: 0, x: "100%" },
     visible: { 
       opacity: 1, 
@@ -111,7 +114,8 @@ export default function Header() {
     }
   };
 
-  const mobileChildVariants = {
+  // Explicitly typed as Variants
+  const mobileChildVariants: Variants = {
     hidden: { opacity: 0, x: 20 },
     visible: { opacity: 1, x: 0 }
   };

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+// Imported Variants type from framer-motion
+import { motion, useInView, Variants } from "framer-motion";
 import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 import { useRef } from "react";
@@ -19,8 +20,8 @@ export default function ExpertiseCard({ icon, title, description, features, imag
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.3 });
 
-  // Core Orchestration Animation Variations
-  const cardVariants = {
+  // Explicitly typed with 'Variants' to enforce valid Framer Motion properties
+  const cardVariants: Variants = {
     hidden: {
       opacity: 0,
       y: 50,
@@ -39,7 +40,7 @@ export default function ExpertiseCard({ icon, title, description, features, imag
     },
   };
 
-  const contentVariants = {
+  const contentVariants: Variants = {
     hidden: { opacity: 0, x: -20 },
     visible: {
       opacity: 1,
@@ -48,7 +49,7 @@ export default function ExpertiseCard({ icon, title, description, features, imag
     },
   };
 
-  const imageVariants = {
+  const imageVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -56,7 +57,7 @@ export default function ExpertiseCard({ icon, title, description, features, imag
     },
   };
 
-  const featureVariants = {
+  const featureVariants: Variants = {
     hidden: { opacity: 0, x: -10 },
     visible: {
       opacity: 1,

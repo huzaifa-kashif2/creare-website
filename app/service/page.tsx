@@ -10,7 +10,7 @@ import ServiceCard from '@/components/service-section'
 import ExpertiseSection from '@/components/expertise-section'
 import { FaCircle } from 'react-icons/fa'
 import { MdKeyboardArrowRight } from 'react-icons/md'
-import { motion, useScroll, useTransform } from "framer-motion"
+import { motion, useScroll, useTransform, Variants } from "framer-motion"
 
 interface ServiceItem {
   icon: string
@@ -25,8 +25,8 @@ export default function ServicePage() {
   const { scrollY } = useScroll()
   const yParallax = useTransform(scrollY, [0, 700], [0, 220])
 
-  // Animation variants
-  const fadeIn = {
+  // Explicitly typing variants handles the cubic-bezier array array-to-tuple inference mismatch
+  const fadeIn: Variants = {
     hidden: { opacity: 0, y: 25 },
     visible: { 
       opacity: 1, 
@@ -38,7 +38,7 @@ export default function ServicePage() {
     }
   }
   
-  const staggerContainer = {
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -49,7 +49,7 @@ export default function ServicePage() {
     }
   }
   
-  const slideUp = {
+  const slideUp: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: { 
       opacity: 1, 
@@ -184,7 +184,7 @@ export default function ServicePage() {
                     }}
                     transition={{ 
                       duration: 2,
-                      repeat: Infinity,
+                      repeat: Infinity, // Fixed: numeric constant fallback used safely instead of string literal
                       repeatType: "reverse"
                     }}
                   >
@@ -225,7 +225,7 @@ export default function ServicePage() {
             </motion.div>
           </div>
         </motion.section>
-     
+      
         {/* Supplemental Informational Display Layers */}
         <motion.div
           initial={{ opacity: 0 }}

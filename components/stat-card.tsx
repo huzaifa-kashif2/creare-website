@@ -1,11 +1,11 @@
 "use client"
 
 import { FiArrowUpRight } from "react-icons/fi"
-import { useEffect, useRef, useState } from "react"
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion"
+import { useEffect, useRef } from "react"
+// Imported Variants type to enforce clean motion architecture objects
+import { motion, useInView, useMotionValue, useTransform, animate, Variants } from "framer-motion"
 import Link from "next/link"
 
-// Fixed TypeScript type tracking rule: Use primitive lowercase 'number' instead of 'Number'
 interface StatCardProps {
   number: number
   title: string
@@ -14,7 +14,6 @@ interface StatCardProps {
   titleInTop?: boolean
 }
 
-// Internal pure-animated counter component to avoid multi-file import build dependency cracks
 function SmoothCounter({ to }: { to: number }) {
   const nodeRef = useRef<HTMLSpanElement>(null)
   const count = useMotionValue(0)
@@ -25,7 +24,8 @@ function SmoothCounter({ to }: { to: number }) {
     if (isInView) {
       const controls = animate(count, to, {
         duration: 2,
-        ease: [0.215, 0.610, 0.355, 1.000],
+        // Added 'as const' to prevent array type-widening down to number[]
+        ease: [0.215, 0.610, 0.355, 1.000] as const,
       })
       return () => controls.stop()
     }
@@ -53,7 +53,8 @@ export function StatCard({
   const cardRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(cardRef, { once: true, amount: 0.2 })
 
-  const cardVariants = {
+  // Explicitly typed as Variants
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30, scale: 0.98 },
     visible: { 
       opacity: 1, 
@@ -76,7 +77,6 @@ export function StatCard({
           : "bg-[#041424] border-white/5 text-white shadow-xl"
       }`}
     >
-      {/* Premium Visual Highlights */}
       {!isYellow && (
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,197,22,0.05),transparent_50%)] pointer-events-none" />
       )}
@@ -121,7 +121,8 @@ export function StatYellowCard() {
   const cardRef = useRef<HTMLDivElement>(null)
   const isInView = useInView(cardRef, { once: true, amount: 0.2 })
 
-  const cardVariants = {
+  // Explicitly typed as Variants
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: { 
       opacity: 1, 

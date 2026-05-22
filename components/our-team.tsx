@@ -3,7 +3,8 @@
 import React, { useRef, useState } from "react";
 import { FaCircle, FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 import { FiPlus, FiX } from "react-icons/fi";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+// Imported Variants type to enforce Framer Motion configuration signatures
+import { AnimatePresence, motion, useInView, Variants } from "framer-motion";
 import Image from "next/image";
 
 interface MemberProps {
@@ -18,8 +19,8 @@ const TeamMember = ({ image, name, position, index }: MemberProps) => {
   const isInView = useInView(memberRef, { once: true, amount: 0.15 });
   const [showSocials, setShowSocials] = useState(false);
 
-  // Smooth slide-up fade entry configuration
-  const cardVariants = {
+  // Explicitly typed as Variants to pass the fixed cubic-bezier tuple validation
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,

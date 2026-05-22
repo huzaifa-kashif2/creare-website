@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+// Imported Variants type to enforce Framer Motion configuration signatures
+import { motion, Variants } from "framer-motion";
 import { GrLocation } from "react-icons/gr";
 import { IoMdTime } from "react-icons/io";
 
@@ -14,8 +15,8 @@ interface JobListingProps {
 
 export default function JobListing({ title, description, isOnSite, isFullTime }: JobListingProps) {
   
-  // Animation variant for smooth component layout entrance
-  const entryVariants = {
+  // Explicitly typed as Variants to pass the fixed cubic-bezier tuple validation
+  const entryVariants: Variants = {
     hidden: { opacity: 0, y: 15 },
     visible: { 
       opacity: 1, 

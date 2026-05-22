@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+// Imported Variants type to handle the functional resolver and cubic-bezier tuples
+import { motion, AnimatePresence, Variants } from "framer-motion";
 import { HiChevronDown } from "react-icons/hi";
 
 interface DropdownOption {
@@ -50,8 +51,8 @@ export default function AnimatedDropdown({
 
   const selectedOption = options.find((option) => option.value === value);
 
-  // Smooth, non-jittery container animation variants
-  const dropdownVariants = {
+  // Explicitly typed as Variants to pass the fixed cubic-bezier tuple validation
+  const dropdownVariants: Variants = {
     hidden: {
       opacity: 0,
       scaleY: 0.95,
@@ -72,7 +73,8 @@ export default function AnimatedDropdown({
     },
   };
 
-  const itemVariants = {
+  // Explicitly typed as Variants to support the functional index signature mapping
+  const itemVariants: Variants = {
     hidden: { opacity: 0, x: -4 },
     visible: (custom: number) => ({
       opacity: 1,

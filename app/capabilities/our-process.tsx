@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { FaCircle } from "react-icons/fa";
-import { motion, useInView } from "framer-motion";
+// 1. Import the explicit Variants type from framer-motion
+import { motion, useInView, Variants } from "framer-motion";
 
 const processSteps = [
   {
@@ -35,8 +36,8 @@ export default function OurProcess() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
 
-  // High-performance staggering animation layouts
-  const containerVariants = {
+  // 2. Explicitly type the high-performance orchestration layouts
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -47,7 +48,7 @@ export default function OurProcess() {
     },
   };
 
-  const cardVariants = {
+  const cardVariants: Variants = {
     hidden: { y: 50, opacity: 0, filter: "blur(4px)" },
     visible: {
       y: 0,
@@ -61,7 +62,7 @@ export default function OurProcess() {
     },
   };
 
-  const textNodeVariants = {
+  const textNodeVariants: Variants = {
     hidden: { opacity: 0, y: 15 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
   };

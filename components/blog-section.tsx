@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaCircle } from "react-icons/fa";
 import { motion, useInView } from "framer-motion";
-import { IoTimeOutline } from "react-io5" || "react-icons/io5";
+import { IoTimeOutline } from "react-icons/io5";
 import { PiUserCircleLight } from "react-icons/pi";
 
 interface BlogPost {
@@ -89,7 +89,7 @@ export default function BlogSection() {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={headerInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             whileHover={{ scale: 1.02 }}

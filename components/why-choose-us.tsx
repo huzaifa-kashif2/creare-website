@@ -2,7 +2,8 @@
 
 import { useState, useRef } from "react"
 import Image from "next/image"
-import { motion, useInView } from "framer-motion"
+// Imported Variants type to enforce Framer Motion configuration integrity
+import { motion, useInView, Variants } from "framer-motion"
 
 interface AccordionItem {
   id: string;
@@ -43,8 +44,8 @@ export default function WhyChooseUs() {
   const headerInView = useInView(headerRef, { once: true, amount: 0.3 })
   const accordionInView = useInView(accordionRef, { once: true, amount: 0.2 })
 
-  // Animation variants
-  const containerVariants = {
+  // Explicitly typed as Variants to parse orchestrators like staggerChildren
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -54,7 +55,8 @@ export default function WhyChooseUs() {
     },
   }
 
-  const itemVariants = {
+  // Explicitly typed as Variants to prevent string-widening on transition blocks
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,

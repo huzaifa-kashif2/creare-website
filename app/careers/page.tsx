@@ -5,21 +5,21 @@ import Header from "@/components/header";
 import OurTeam from "@/components/our-team";
 import WhyWorkWithUs from "@/components/why-work-with-us";
 import { FaCircle, FaSearch } from "react-icons/fa";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, Variants } from "framer-motion";
 
 const CareersPage = () => {
   // Section layout monitoring refs
-  const headerRef = useRef(null);
-  const searchRef = useRef(null);
-  const jobsRef = useRef(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const jobsRef = useRef<HTMLDivElement>(null);
 
   // High-performance viewport entry state flags
   const headerInView = useInView(headerRef, { once: true, amount: 0.25 });
   const searchInView = useInView(searchRef, { once: true, amount: 0.25 });
   const jobsInView = useInView(jobsRef, { once: true, amount: 0.2 });
 
-  // Premium orchestrated transition layouts
-  const containerVariants = {
+  // Premium orchestrated transition layouts typed explicitly as Variants
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -30,7 +30,7 @@ const CareersPage = () => {
     },
   };
 
-  const fadeInBlur = {
+  const fadeInBlur: Variants = {
     hidden: { opacity: 0, y: 35, filter: "blur(6px)" },
     visible: {
       opacity: 1,

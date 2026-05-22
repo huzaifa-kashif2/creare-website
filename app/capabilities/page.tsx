@@ -5,14 +5,15 @@ import Header from "@/components/header";
 import ProvenApproach from "./proven-approach";
 import OurProcess from "./our-process";
 import ConsultationForm from "@/components/consultationForm";
-import { motion, useInView } from "framer-motion";
+// 1. Explicitly import the Variants type configuration
+import { motion, useInView, Variants } from "framer-motion";
 
 export default function HelpPage() {
   const heroRef = useRef(null);
   const isHeroInView = useInView(heroRef, { once: true, amount: 0.15 });
 
-  // Premium orchestrated transition layouts
-  const containerVariants = {
+  // 2. Explicitly type the orchestrated transition layouts
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -23,7 +24,7 @@ export default function HelpPage() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 40, filter: "blur(6px)" },
     visible: {
       opacity: 1,

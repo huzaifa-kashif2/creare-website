@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import React from "react";
-import { motion } from "framer-motion";
+// Imported Variants type to validate the dynamic functional variant mapping
+import { motion, Variants } from "framer-motion";
 
 interface CardItem {
   title: string;
@@ -19,8 +20,8 @@ const WhatThisIncludes: React.FC<WhatThisIncludesProps> = ({
   rightBgImage,
   leftBgImage,
 }) => {
-  // Animation variants
-  const containerVariants = {
+  // Explicitly typed as Variants to maintain uniform API design
+  const containerVariants: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: {
       opacity: 1,
@@ -32,7 +33,8 @@ const WhatThisIncludes: React.FC<WhatThisIncludesProps> = ({
     },
   };
 
-  const cardVariants = {
+  // Explicitly typed as Variants to satisfy the custom dynamic TargetResolver signature
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 40 },
     visible: (index: number) => ({
       opacity: 1,

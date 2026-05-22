@@ -2,7 +2,8 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+// Imported Variants type to enforce Framer Motion configuration types
+import { motion, useInView, Variants } from "framer-motion";
 
 interface BlogSection {
   heading?: string;
@@ -37,7 +38,8 @@ export default function BlogPost() {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.05 });
 
-  const containerVariants = {
+  // Explicitly typed as Variants
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -45,7 +47,8 @@ export default function BlogPost() {
     }
   };
 
-  const fadeUpVariants = {
+  // Explicitly typed as Variants
+  const fadeUpVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -54,7 +57,8 @@ export default function BlogPost() {
     }
   };
 
-  const imageVariants = {
+  // Explicitly typed as Variants
+  const imageVariants: Variants = {
     hidden: { opacity: 0, y: 40, scale: 0.98 },
     visible: {
       opacity: 1,

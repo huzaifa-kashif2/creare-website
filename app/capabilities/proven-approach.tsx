@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, Variants } from "framer-motion";
 
 export default function ProvenApproach() {
   const [showMore, setShowMore] = useState(false);
-  const sectionRef = useRef(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
 
   // Premium orchestrated transition layouts
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -21,7 +21,7 @@ export default function ProvenApproach() {
     },
   };
 
-  const imageVariants = {
+  const imageVariants: Variants = {
     hidden: { opacity: 0, y: 40, filter: "blur(4px)" },
     visible: {
       opacity: 1,
@@ -35,7 +35,7 @@ export default function ProvenApproach() {
     },
   };
 
-  const contentBoxVariants = {
+  const contentBoxVariants: Variants = {
     hidden: { opacity: 0, scale: 0.98, y: 20 },
     visible: {
       opacity: 1,
@@ -48,7 +48,7 @@ export default function ProvenApproach() {
     },
   };
 
-  const textVariants = {
+  const textVariants: Variants = {
     hidden: { opacity: 0, y: 15 },
     visible: {
       opacity: 1,
@@ -57,7 +57,7 @@ export default function ProvenApproach() {
     },
   };
 
-  const buttonVariants = {
+  const buttonVariants: Variants = {
     initial: { scale: 1 },
     hover: {
       scale: 1.03,
@@ -66,7 +66,7 @@ export default function ProvenApproach() {
     tap: { scale: 0.98 },
   };
 
-  const expandVariants = {
+  const expandVariants: Variants = {
     collapsed: {
       height: 0,
       opacity: 0,

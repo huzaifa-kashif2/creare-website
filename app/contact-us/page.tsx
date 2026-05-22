@@ -1,7 +1,7 @@
 "use client";
 
 import Header from "@/components/header";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, Variants } from "framer-motion";
 import { useRef } from "react";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import Contact from "./contact-form";
@@ -15,8 +15,8 @@ const ContactPage = () => {
   const heroInView = useInView(heroRef, { once: true, amount: 0.15 });
   const locationsInView = useInView(locationsRef, { once: true, amount: 0.15 });
 
-  // Strictly compiled production variants
-  const staggerContainer = {
+  // Strictly compiled production variants with explicit Framer Motion typing
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -27,7 +27,7 @@ const ContactPage = () => {
     },
   };
 
-  const fadeInBlur = {
+  const fadeInBlur: Variants = {
     hidden: { opacity: 0, y: 30, filter: "blur(6px)" },
     visible: {
       opacity: 1,
@@ -41,7 +41,7 @@ const ContactPage = () => {
     },
   };
 
-  const imageReveal = {
+  const imageReveal: Variants = {
     hidden: { opacity: 0, scale: 1.05, filter: "blur(4px)" },
     visible: {
       opacity: 1,
@@ -49,7 +49,7 @@ const ContactPage = () => {
       filter: "blur(0px)",
       transition: {
         duration: 0.8,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.16, 1, 0.3, 1], // Properly parsed under the global Variants signature
       },
     },
   };
@@ -145,7 +145,7 @@ const ContactPage = () => {
                 }}
                 transition={{
                   duration: 2,
-                  repeat: "infinity",
+                  repeat: Infinity,
                   repeatType: "reverse",
                   ease: "easeInOut"
                 }}
@@ -156,7 +156,7 @@ const ContactPage = () => {
               <div>
                 <p className="font-bold text-sm tracking-tight text-[#041424]">Creare Office</p>
                 <p className="text-xs text-[#041424]/70 mt-0.5 leading-relaxed font-light">
-                  Daftarkhwan Downtown, Gulberg 3 Lahore, Pakistan.
+                  Daftarkhawn Downtown, Gulberg 3 Lahore, Pakistan.
                 </p>
               </div>
             </div>

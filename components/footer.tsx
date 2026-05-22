@@ -4,15 +4,16 @@ import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaEnvelope } from "react-icons/fa";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, Variants } from "framer-motion";
 import { useRef, useState } from "react";
 
 export default function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
+  // Changed from HTMLElement to HTMLDivElement to match <motion.div>
+  const footerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(footerRef, { once: true, amount: 0.15 });
   const [email, setEmail] = useState("");
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -24,7 +25,7 @@ export default function Footer() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 25 },
     visible: {
       opacity: 1,
@@ -33,7 +34,7 @@ export default function Footer() {
     },
   };
 
-  const logoVariants = {
+  const logoVariants: Variants = {
     hidden: { opacity: 0, scale: 0.95 },
     visible: {
       opacity: 1,
@@ -42,7 +43,7 @@ export default function Footer() {
     },
   };
 
-  const linkVariants = {
+  const linkVariants: Variants = {
     hover: {
       color: "#FFFFFF",
       x: 4,
@@ -50,7 +51,7 @@ export default function Footer() {
     },
   };
 
-  const buttonVariants = {
+  const buttonVariants: Variants = {
     hover: {
       backgroundColor: "#FFD44C",
       transition: { duration: 0.2 },

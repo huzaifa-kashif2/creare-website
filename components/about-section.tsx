@@ -4,7 +4,8 @@ import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaCircle } from "react-icons/fa";
-import { motion, useInView, animate } from "framer-motion";
+// 1. Imported 'Variants' type from framer-motion
+import { motion, useInView, animate, Variants } from "framer-motion";
 
 interface CounterProps {
   from: number;
@@ -58,7 +59,8 @@ export default function AboutSection() {
   const circlesRef = useRef<HTMLDivElement>(null);
   const circlesInView = useInView(circlesRef, { once: true, amount: 0.3 });
 
-  const circleVariants = {
+  // 2. Explicitly typed with 'Variants' to satisfy the strict ease configuration type
+  const circleVariants: Variants = {
     hidden: { opacity: 0, scale: 0.85 },
     visible: {
       opacity: 1,
@@ -132,7 +134,7 @@ export default function AboutSection() {
                             fill
                             sizes="40px"
                             className="object-cover"
-                          />
+                            />
                         </motion.div>
                       ))}
                     </div>

@@ -4,7 +4,8 @@ import AboutSection from "@/components/about-section";
 import GlobalMap from "@/components/global-map";
 import Header from "@/components/header";
 import OurTeam from "@/components/our-team";
-import { motion, useScroll, useTransform } from "framer-motion";
+// 1. Import the Variants type directly from framer-motion
+import { motion, useScroll, useTransform, Variants } from "framer-motion";
 import Link from "next/link";
 import { useRef } from "react";
 import { FaCircle } from "react-icons/fa";
@@ -19,8 +20,8 @@ const AboutPage = () => {
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.3]);
   const heroTextY = useTransform(scrollY, [0, 400], [0, 40]);
 
-  // Premium Orchestration Configurations
-  const staggerContainer = {
+  // 2. Explicitly type the container variant object
+  const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -31,7 +32,8 @@ const AboutPage = () => {
     },
   };
 
-  const fadeInBlur = {
+  // 3. Explicitly type the animation configuration object
+  const fadeInBlur: Variants = {
     hidden: { opacity: 0, y: 35, filter: "blur(8px)" },
     visible: {
       opacity: 1,
@@ -39,7 +41,7 @@ const AboutPage = () => {
       filter: "blur(0px)",
       transition: {
         duration: 0.8,
-        ease: [0.16, 1, 0.3, 1], // Premium cinematic ease-out
+        ease: [0.16, 1, 0.3, 1], // Now safely treated as a proper cubic-bezier easing tuple
       },
     },
   };
