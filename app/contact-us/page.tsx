@@ -1,166 +1,162 @@
 "use client";
 
 import Header from "@/components/header";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import Contact from "./contact-form";
 
 const ContactPage = () => {
-  // Refs for scroll animations
-  const heroRef = useRef(null);
-  const locationsRef = useRef(null);
+  // Production-ready layout tracking references
+  const heroRef = useRef<HTMLDivElement>(null);
+  const locationsRef = useRef<HTMLDivElement>(null);
 
-  // Check if elements are in view
-  const heroInView = useInView(heroRef, { once: false, amount: 0.3 });
-  const locationsInView = useInView(locationsRef, { once: false, amount: 0.3 });
+  // High-performance viewport intersection flags
+  const heroInView = useInView(heroRef, { once: true, amount: 0.15 });
+  const locationsInView = useInView(locationsRef, { once: true, amount: 0.15 });
 
-  // Parallax effect for hero image
-  const { scrollY } = useScroll();
-  const heroImageY = useTransform(scrollY, [0, 500], [0, 150]);
-  const heroOpacity = useTransform(scrollY, [0, 300], [1, 0.6]);
-
-  // Animation variants
-  const fadeIn = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
-
+  // Strictly compiled production variants
   const staggerContainer = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const fadeInBlur = {
+    hidden: { opacity: 0, y: 30, filter: "blur(6px)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: {
+        type: "spring",
+        stiffness: 90,
+        damping: 18,
       },
     },
   };
 
   const imageReveal = {
-    hidden: { opacity: 0, scale: 1.1 },
+    hidden: { opacity: 0, scale: 1.05, filter: "blur(4px)" },
     visible: {
       opacity: 1,
       scale: 1,
+      filter: "blur(0px)",
       transition: {
-        duration: 1,
-        ease: "easeOut",
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1],
       },
     },
   };
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden bg-[#041424] min-h-screen selection:bg-[#FFC516]/20">
       <Header />
-      <motion.section className="relative w-full h-[400px] md:h-[700px]">
-        {/* Background Image with Parallax */}
-        <motion.div className="absolute inset-0">
+      
+      {/* Hero Header Stage Segment */}
+      <motion.section 
+        ref={heroRef}
+        initial="hidden"
+        animate={heroInView ? "visible" : "hidden"}
+        variants={staggerContainer}
+        className="relative w-full h-[400px] md:h-[600px] lg:h-[680px] bg-[#020A12]"
+      >
+        {/* Background Frame Layer */}
+        <div className="absolute inset-0 z-0">
           <img
             src="/assets/contactus.jpg"
-            alt="Business professionals in office"
-            className="w-full h-full object-cover"
+            alt="Business professionals in modern premium office background layout"
+            className="w-full h-full object-cover brightness-[0.85]"
             loading="eager"
           />
-          {/* Animated Dark Overlay */}
-          <motion.div
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2 }}
+          {/* Hardware Accelerated Linear Contrast Overlay Mask */}
+          <div 
+            className="absolute inset-0 pointer-events-none"
             style={{
-              background: `linear-gradient(270deg, rgba(4, 20, 36, 0.3) 0.78%, rgba(4, 20, 36, 0.6) 100%),
-               linear-gradient(180deg, rgba(4, 20, 36, 0.6) 0%, rgba(0, 0, 0, 0.3) 12.19%)`,
+              background: `linear-gradient(270deg, rgba(4, 20, 36, 0.35) 0%, rgba(4, 20, 36, 0.75) 100%),
+                           linear-gradient(180deg, rgba(4, 20, 36, 0.5) 0%, rgba(4, 20, 36, 0.2) 100%)`,
             }}
           />
-        </motion.div>
+        </div>
 
-        {/* Centered Content */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="absolute inset-0 flex flex-col justify-center items-center text-center px-4"
-        >
+        {/* Dynamic Frame Context Heading Content */}
+        <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center px-6">
           <motion.h1
-            variants={fadeIn}
-            className="text-3xl md:text-6xl font-medium text-[#FFFFFF] mb-4"
+            variants={fadeInBlur}
+            className="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tight"
           >
             Contact Us
           </motion.h1>
-          {/* <motion.p
-                   variants={fadeIn}
-                   style={{background:"#FFFFFF1A"}}
-                   className="text-white text-sm md:text-xl font-medium  flex items-center gap-1 p-2 md:p-3 rounded-sm"
-                 >
-                  <span>Home </span> <MdKeyboardArrowRight className="md:text-[24px] text-[16px]"/>
-              <span>Contact</span>
-                 </motion.p> */}
-        </motion.div>
+        </div>
       </motion.section>
 
+      {/* Interactive Operational Form Matrix Block */}
       <Contact />
 
+      {/* Visual Identity Location Context Node Array */}
       <motion.div
         ref={locationsRef}
         initial="hidden"
         animate={locationsInView ? "visible" : "hidden"}
         variants={staggerContainer}
-        className="flex flex-col md:flex-row gap-16 bg-[#041424] sidePadding py-16"
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 bg-[#041424] sidePadding py-20 lg:py-28 max-w-7xl mx-auto"
       >
-        {/* Image Container */}
+        {/* Left Side Imagery Node Element */}
         <motion.div
           variants={imageReveal}
-          className="w-full md:w-1/2 h-[500px] relative"
+          className="w-full h-[350px] md:h-[450px] lg:h-[500px] relative rounded-2xl overflow-hidden shadow-2xl border border-white/5 bg-[#0A1A2A]"
         >
           <img
             src="/assets/location.jpg"
-            alt="First Image"
-            className="object-cover rounded"
+            alt="Geographic strategy maps framework tracking location profiles"
+            className="w-full h-full object-cover brightness-[0.9]"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/30 to-transparent pointer-events-none" />
         </motion.div>
 
-        {/* Image Container */}
+        {/* Right Side Imagery Node Element With Floated Interaction Pin Anchor */}
         <motion.div
           variants={imageReveal}
-          className="w-full md:w-1/2 h-[500px] relative"
+          className="w-full h-[350px] md:h-[450px] lg:h-[500px] relative rounded-2xl overflow-hidden shadow-2xl border border-white/5 bg-[#0A1A2A]"
         >
           <img
             src="/assets/officebuilding.jpg"
-            alt="Second Image"
-            className="object-cover rounded"
+            alt="Corporate premium headquarters modern physical building framework structural exterior"
+            className="w-full h-full object-cover brightness-[0.9]"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/40 via-transparent to-transparent pointer-events-none" />
 
+          {/* Floated Premium Interactive Visual Dashboard Panel Pin */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="absolute bottom-4 left-4 bg-white text-black p-3 rounded-lg shadow-lg"
+            initial={{ opacity: 0, y: 15, scale: 0.96 }}
+            animate={locationsInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 15, scale: 0.96 }}
+            transition={{ delay: 0.6, duration: 0.5, ease: "easeOut" }}
+            className="absolute bottom-6 left-6 right-6 sm:right-auto bg-white text-[#041424] p-4 rounded-xl shadow-2xl backdrop-blur-md border border-white/20 max-w-sm"
           >
             <div className="flex items-start">
               <motion.div
                 animate={{
-                  y: [0, -3, 0],
+                  y: [0, -4, 0],
                 }}
                 transition={{
-                  duration: 1.5,
-                  repeat: Number.POSITIVE_INFINITY,
+                  duration: 2,
+                  repeat: "infinity",
                   repeatType: "reverse",
+                  ease: "easeInOut"
                 }}
-                className="mr-2 mt-1 text-[#041424]"
+                className="mr-3 mt-0.5 text-[#FFB800]"
               >
-                <FaMapMarkerAlt size={14} />
+                <FaMapMarkerAlt size={16} />
               </motion.div>
               <div>
-                <p className="font-medium text-sm">Create Office</p>
-                <p className="text-xs text-gray-600">
-                  Daftarkhwan, Lahore, PK.
+                <p className="font-bold text-sm tracking-tight text-[#041424]">Creare Office</p>
+                <p className="text-xs text-[#041424]/70 mt-0.5 leading-relaxed font-light">
+                  Daftarkhwan Downtown, Gulberg 3 Lahore, Pakistan.
                 </p>
               </div>
             </div>

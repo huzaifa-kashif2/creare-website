@@ -13,123 +13,104 @@ interface ServiceCardProps {
 }
 
 const ServiceCard = ({ icon, title, description, index = 0 }: ServiceCardProps) => {
-  const cardRef = useRef(null)
-  const isInView = useInView(cardRef, { once: true, amount: 0.3 })
+  const cardRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(cardRef, { once: true, amount: 0.2 })
 
-  // Animation variants
+  // Core Animation Variants Setup
   const cardVariants = {
     hidden: {
       opacity: 0,
-      y: 50,
-      scale: 0.9,
+      y: 40,
     },
     visible: {
       opacity: 1,
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.6,
-        delay: index * 0.1,
-        ease: "easeOut",
+        duration: 0.5,
+        delay: index * 0.08,
+        ease: [0.215, 0.610, 0.355, 1.000], // Premium cubic-bezier easeOut
         staggerChildren: 0.1,
-        delayChildren: 0.2,
+        delayChildren: 0.1,
       },
     },
   }
 
-  const contentVariants = {
-    hidden: { opacity: 0, y: 20 },
+  const childVariants = {
+    hidden: { opacity: 0, y: 15 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 },
-    },
-  }
-
-  const iconVariants = {
-    hidden: { opacity: 0, scale: 0.5, rotate: -180 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: { duration: 0.6, type: "spring", stiffness: 200 },
-    },
-  }
-
-  const linkVariants = {
-    hover: {
-      color: "#FFD44C",
-      textDecorationColor: "#FFD44C",
-      x: 5,
-      transition: { duration: 0.2 },
+      transition: { duration: 0.4, ease: "easeOut" },
     },
   }
 
   return (
     <motion.div
       ref={cardRef}
-      className="bg-[#041424] p-6 md:p-8 cursor-pointer group"
-      style={{
-        background: "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%)",
-        boxShadow: "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 40px 0px #BB9BFF26, 0px -2px 10px 0px #E9DFFF4D",
-      }}
       variants={cardVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      whileHover={{
-        scale: 1,
-        y: -5,
-        boxShadow: "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 50px 0px #BB9BFF40, 0px -2px 15px 0px #E9DFFF60",
-        transition: { duration: 0.2 },
-      }}
+      whileHover="hover"
       whileTap={{ scale: 0.98 }}
+      className="bg-[#041424] p-6 md:p-8 cursor-pointer group rounded-xl border border-white/5 relative overflow-hidden transition-all duration-300"
+      style={{
+        background: "linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%)",
+        boxShadow: "0px 0.5px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px -2px 40px 0px rgba(187, 155, 255, 0.08), 0px -2px 10px 0px rgba(233, 223, 255, 0.15)",
+      }}
     >
-      <motion.div
-        className="bg-[#FFC51633] w-12 h-12 flex items-center justify-center rounded-md mb-6 group-hover:bg-[#FFC516] transition-colors duration-300"
-        variants={iconVariants}
-        whileHover={{
-          backgroundColor: "#FFC516",
-        }}
-        transition={{ type: "spring", stiffness: 300 }}
+      {/* Premium Hover Glow Effect overlay */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-[radial-gradient(circle_at_top,rgba(187,155,255,0.08),transparent_60%)]" />
+
+      {/* Icon Frame */}
+      <motion.div 
+        variants={childVariants}
+        className="relative bg-[#FFC51633] w-12 h-12 flex items-center justify-center rounded-xl mb-6 border border-[#FFC516]/10 group-hover:bg-[#FFC516] group-hover:border-[#FFC516] transition-all duration-300 ease-out shadow-sm"
       >
-        <motion.div whileHover={{ scale: 1.2 }} transition={{ duration: 0.2 }}>
-          <img
-            src={icon || "/placeholder.svg?height=24&width=24"}
-            alt="Service Icon"
+        <div className="w-5 h-5 relative group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 ease-out">
+          <Image
+            src={icon || "/placeholder.svg"}
+            alt={title ? `${title} icon` : "Service Icon"}
             width={24}
             height={24}
-            className="w-6 h-6"
+            className="object-contain w-full h-full transition-all duration-300 invert-[0.1] group-hover:brightness-0"
           />
+        </div>
+      </motion.div>
+
+      {/* Content Stack */}
+      <div className="relative z-10 space-y-3">
+        <motion.h3 
+          variants={childVariants}
+          className="text-xl font-semibold text-[#ECECEC] tracking-tight group-hover:text-[#FFC516] group-hover:translate-x-1 transition-all duration-300 ease-out"
+        >
+          {title}
+        </motion.h3>
+
+        <motion.p 
+          variants={childVariants}
+          className="text-[#9A9FA0] text-sm leading-relaxed min-h-[40px] group-hover:text-[#ECECEC] transition-colors duration-300"
+        >
+          {description}
+        </motion.p>
+
+        {/* Action Button */}
+        <motion.div variants={childVariants} className="pt-2">
+          <Link href="/contact-us" className="inline-flex items-center gap-1 group/link">
+            <span className="text-[#FFC516] text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-bottom-right after:scale-x-0 after:bg-[#FFD44C] after:transition-transform after:duration-300 group-hover:after:origin-bottom-left group-hover:after:scale-x-100 group-hover:text-[#FFD44C] transition-colors duration-200">
+              Learn More
+            </span>
+            <svg 
+              className="w-3.5 h-3.5 text-[#FFC516] group-hover/link:text-[#FFD44C] group-hover/link:translate-x-1 transition-all duration-300 ease-out" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor" 
+              strokeWidth={2.5}
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </Link>
         </motion.div>
-      </motion.div>
-
-      <motion.h3
-        className="text-xl font-medium text-[#ECECEC] mb-3 group-hover:text-[#FFC516] transition-colors duration-300"
-        variants={contentVariants}
-        whileHover={{ x: 5 }}
-        transition={{ duration: 0.2 }}
-      >
-        {title}
-      </motion.h3>
-
-      <motion.p
-        className="text-[#9A9FA0] text-sm mb-4 group-hover:text-[#ECECEC] transition-colors duration-300"
-        variants={contentVariants}
-      >
-        {description}
-      </motion.p>
-
-      <motion.div variants={contentVariants}>
-        <Link href="/contact-us" className="inline-block">
-          <motion.span
-            className="text-[#FFC516] underline text-sm font-medium"
-            variants={linkVariants}
-            whileHover="hover"
-          >
-            Learn More
-          </motion.span>
-        </Link>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }

@@ -1,71 +1,67 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 
 export default function ProvenApproach() {
   const [showMore, setShowMore] = useState(false);
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
 
-  // Animation variants
+  // Premium orchestrated transition layouts
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        duration: 0.6,
+        staggerChildren: 0.15,
+        delayChildren: 0.05,
       },
     },
   };
 
   const imageVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 40, filter: "blur(4px)" },
     visible: {
       opacity: 1,
       y: 0,
+      filter: "blur(0px)",
       transition: {
-        duration: 0.8,
-        ease: "easeOut",
+        type: "spring",
+        stiffness: 90,
+        damping: 18,
       },
     },
   };
 
   const contentBoxVariants = {
-    hidden: { opacity: 0, x: 20 },
+    hidden: { opacity: 0, scale: 0.98, y: 20 },
     visible: {
       opacity: 1,
-      x: 0,
+      scale: 1,
+      y: 0,
       transition: {
-        duration: 0.8,
-        ease: "easeOut",
-        delay: 0.2,
+        duration: 0.7,
+        ease: [0.16, 1, 0.3, 1],
       },
     },
   };
 
   const textVariants = {
-    hidden: { opacity: 0, y: 10 },
+    hidden: { opacity: 0, y: 15 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.5,
-      },
+      transition: { duration: 0.5, ease: "easeOut" },
     },
   };
 
   const buttonVariants = {
     initial: { scale: 1 },
     hover: {
-      scale: 1.05,
-      backgroundColor: "#00223A",
-      transition: { duration: 0.2 },
+      scale: 1.03,
+      transition: { duration: 0.2, ease: "easeOut" },
     },
     tap: { scale: 0.98 },
   };
@@ -75,61 +71,58 @@ export default function ProvenApproach() {
       height: 0,
       opacity: 0,
       transition: {
-        height: { duration: 0.4, ease: "easeInOut" },
-        opacity: { duration: 0.3 },
+        height: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+        opacity: { duration: 0.25 },
       },
     },
     expanded: {
       height: "auto",
       opacity: 1,
       transition: {
-        height: { duration: 0.4, ease: "easeInOut" },
-        opacity: { duration: 0.4, delay: 0.1 },
+        height: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
+        opacity: { duration: 0.35, delay: 0.1 },
       },
     },
   };
 
   return (
     <motion.section
-      className="bg-[#041424] sidePadding"
+      className="bg-[#041424] sidePadding py-12 md:py-24 relative selection:bg-[#041424]/20"
       ref={sectionRef}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
       variants={containerVariants}
     >
-      {/* Mobile layout (stacked) */}
-      <div className="md:hidden relative">
-        {/* Image for mobile */}
- <motion.div
-  style={{
-    boxShadow:
-      "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 40px 0px #BB9BFF26, 0px -2px 10px 0px #E9DFFF4D",
-  }}
-  className="relative w-[300px] h-[240px] mx-auto -mb-[30px] z-10 rounded-md overflow-hidden"
-  variants={imageVariants}
->
-  <img
-    src="/assets/provenImg.jpg"
-    alt="Modern architecture building"
-    className="object-cover w-full h-full"
-    sizes="300px"
-  />
-</motion.div>
-
-
-        {/* Yellow content box for mobile */}
+      {/* Mobile Layout (Stacked Stack Frame) */}
+      <div className="md:hidden relative flex flex-col items-center">
+        {/* Image Card for Mobile */}
         <motion.div
-          className="bg-[#FFB800] rounded-lg p-6 pt-[40px]"
+          className="relative w-[calc(100%-24px)] max-w-[340px] h-[260px] -mb-[40px] z-20 rounded-2xl overflow-hidden shadow-xl border border-white/10"
+          variants={imageVariants}
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.5 }}
+        >
+          <img
+            src="/assets/provenImg.jpg"
+            alt="Modern premium corporate workspace architecture infrastructure frame"
+            className="object-cover w-full h-full brightness-[0.95]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/30 to-transparent pointer-events-none" />
+        </motion.div>
+
+        {/* Brand Solid Content Container Box for Mobile */}
+        <motion.div
+          className="bg-[#FFB800] rounded-2xl p-6 pt-[64px] pb-8 w-full shadow-2xl relative z-10"
           variants={contentBoxVariants}
         >
           <motion.h2
-            className="text-2xl font-bold mb-7 text-[#041424]"
+            className="text-3xl font-black mb-5 text-[#041424] tracking-tight"
             variants={textVariants}
           >
             Our Proven Approach
           </motion.h2>
           <motion.p
-            className="text-sm mb-8 text-[#243241]"
+            className="text-sm mb-6 text-[#041424]/85 font-normal leading-relaxed"
             variants={textVariants}
           >
             At Creare, we combine over 10 years of cumulative expertise with a
@@ -140,10 +133,10 @@ export default function ProvenApproach() {
             healthcare to luxury fashion and agriculture—we help you stay ahead
             in a dynamic market.
           </motion.p>
-          <motion.div variants={textVariants}>
-            <Link href="/approach">
+          <motion.div variants={textVariants} className="pt-2">
+            <Link href="/approach" className="inline-block">
               <motion.span
-                className="inline-block bg-[#041424] text-[#FFC516] px-6 py-2 rounded hover:bg-[#00223A] transition-colors duration-300"
+                className="inline-flex items-center justify-center bg-[#041424] text-[#FFC516] font-bold text-sm px-6 py-3 rounded-xl hover:bg-[#0A1A2A] transition-colors duration-300 shadow-md select-none"
                 variants={buttonVariants}
                 initial="initial"
                 whileHover="hover"
@@ -156,34 +149,40 @@ export default function ProvenApproach() {
         </motion.div>
       </div>
 
-      {/* Tablet and desktop layout (side by side) */}
-      <div className="hidden md:block relative">
-        {/* Image positioned with 10% outside the box */}
+      {/* Tablet and Desktop Layout (Overlapping Side by Side Viewport) */}
+      <div className="hidden md:block relative max-w-7xl mx-auto min-h-[460px] lg:min-h-[560px] mt-12">
+        {/* Overlapping Floating Image Block Frame */}
         <motion.div
-          className="absolute left-[5%] lg:left-[80px] -top-[10%] z-10 w-[260px] lg:w-[320px] h-[360px] lg:h-[500px]"
+          className="absolute left-[4%] lg:left-[48px] top-1/2 -translate-y-1/2 z-20 w-[280px] lg:w-[380px] h-[400px] lg:h-[520px] rounded-2xl overflow-hidden shadow-2xl border border-white/5 bg-[#0A1A2A] group"
           variants={imageVariants}
         >
-          <img
+          <motion.img
             src="/assets/provenImg.jpg"
-            alt="Modern architecture building"
-            className="object-cover rounded-md"
-            sizes="(max-width: 1024px) 260px, 320px"
+            alt="Modern premium corporate workspace architecture infrastructure frame"
+            className="object-cover w-full h-full rounded-2xl brightness-[0.95]"
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/40 via-transparent to-transparent opacity-80 pointer-events-none transition-opacity duration-500 group-hover:opacity-40" />
         </motion.div>
 
-        {/* Yellow content box */}
+        {/* Content Anchor Grid Layout Background Layer */}
         <motion.div
-          className="bg-[#FFB800] rounded-lg py-6 pl-[calc(5%+280px)] lg:pl-[520px] pr-6 lg:pr-8 mt-[60px] min-h-[360px] lg:min-h-[500px]"
+          className="bg-[#FFB800] rounded-2xl py-12 pl-[340px] lg:pl-[470px] pr-8 lg:pr-12 w-full min-h-[380px] lg:min-h-[480px] flex items-center shadow-2xl relative top-6"
           variants={contentBoxVariants}
+          style={{ transformOrigin: "right center" }}
         >
-          <div>
+          <div className="w-full">
             <motion.h2
-              className="text-2xl lg:text-3xl font-bold mb-4"
+              className="text-3xl lg:text-4xl font-black mb-5 text-[#041424] tracking-tight"
               variants={textVariants}
             >
               Our Proven Approach
             </motion.h2>
-            <motion.p className="text-base mb-4" variants={textVariants}>
+            <motion.p 
+              className="text-[#041424]/90 text-sm lg:text-base font-normal leading-relaxed mb-5 max-w-3xl" 
+              variants={textVariants}
+            >
               At Creare, we combine over 30 years of cumulative expertise with a
               passion for innovation. Our tailored solutions are designed to
               overcome challenges, harness opportunities, and ensure sustainable
@@ -193,16 +192,21 @@ export default function ProvenApproach() {
               dynamic market.
             </motion.p>
 
-            {/* Toggle content with AnimatePresence for smooth exit animations */}
-            <AnimatePresence>
+            {/* Expandable Text Layout Node Container */}
+            <AnimatePresence initial={false}>
               {showMore && (
                 <motion.div
+                  key="expandable-narrative"
                   initial="collapsed"
                   animate="expanded"
                   exit="collapsed"
                   variants={expandVariants}
+                  className="overflow-hidden"
                 >
-                  <motion.p className="text-base mb-4" variants={textVariants}>
+                  <motion.p 
+                    className="text-[#041424]/90 text-sm lg:text-base font-normal leading-relaxed mb-5 max-w-3xl" 
+                    variants={textVariants}
+                  >
                     We collaborate across multiple technology and healthcare
                     domains and a deep understanding of various industries—from
                     technology and healthcare to luxury fashion and
@@ -214,7 +218,7 @@ export default function ProvenApproach() {
 
             <motion.button
               onClick={() => setShowMore(!showMore)}
-              className="inline-block bg-[#001020] cursor-pointer text-white px-6 py-2 rounded hover:bg-[#00223A] transition-colors duration-300"
+              className="inline-flex items-center justify-center bg-[#041424] text-white font-bold text-sm px-6 py-3 rounded-xl hover:bg-[#0A1A2A] transition-colors duration-300 cursor-pointer shadow-md select-none mt-2"
               variants={buttonVariants}
               initial="initial"
               whileHover="hover"

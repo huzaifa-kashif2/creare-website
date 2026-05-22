@@ -1,13 +1,12 @@
 "use client"
 
 import { useState, useRef } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { FaCircle } from "react-icons/fa"
 import { motion, AnimatePresence, useInView } from "framer-motion"
 import { BlogCard } from "@/components/blog-section"
 
-interface BlogPostProps {
+interface BlogPost {
   image: string
   date: string
   title: string
@@ -16,21 +15,20 @@ interface BlogPostProps {
   category: string
 }
 
-
 export default function BlogSection() {
   const [activeFilter, setActiveFilter] = useState("all")
 
   // Refs for scroll animations
-  const headerRef = useRef(null)
-  const filtersRef = useRef(null)
-  const postsRef = useRef(null)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const filtersRef = useRef<HTMLDivElement>(null)
+  const postsRef = useRef<HTMLDivElement>(null)
 
   // Check if elements are in view
-  const headerInView = useInView(headerRef, { once: true, amount: 0.3 })
-  const filtersInView = useInView(filtersRef, { once: true, amount: 0.3 })
-  const postsInView = useInView(postsRef, { once: true, amount: 0.1 })
+  const headerInView = useInView(headerRef, { once: true, amount: 0.2 })
+  const filtersInView = useInView(filtersRef, { once: true, amount: 0.2 })
+  const postsInView = useInView(postsRef, { once: true, amount: 0.05 })
 
-  const blogPosts = [
+  const blogPosts: BlogPost[] = [
     {
       image: "/assets/blog-featured.jpg",
       date: "29 April 2024",
@@ -81,7 +79,7 @@ export default function BlogSection() {
     },
     {
       image: "/assets/log-main.jpg",
-      date: "1 April 2024",
+      date: "10 April 2024",
       title: "Tax-Efficient Investment Strategies for High-Income Earners",
       excerpt: "Venenatis aliquet odio orci viverra quisque ultricies nec. Mollis dolor diam vitae est varius magna.",
       slug: "tax-efficient-investments",
@@ -129,145 +127,128 @@ export default function BlogSection() {
     },
   ]
 
-  // Get unique categories for filter buttons
+  // Extract explicit distinct categories
   const categories = ["all", ...Array.from(new Set(blogPosts.map((post) => post.category)))]
 
-  // Filter posts based on active filter
+  // Perform operational grid filtering logic
   const filteredPosts = activeFilter === "all" ? blogPosts : blogPosts.filter((post) => post.category === activeFilter)
 
   return (
     <section style={{ paddingTop: "0px", paddingBottom: "70px" }} className="bg-[#041424] text-white sidePadding">
       <div className="container mx-auto px-4">
+        
+        {/* Animated Title Header Platform */}
         <motion.div
-          className="flex flex-col md:flex-row md:items-center md:justify-between mb-10"
+          className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6"
           ref={headerRef}
-          initial={{ opacity: 0, y: 50 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6 }}
         >
           <div>
-            <motion.div
-              className="flex items-center space-x-2 mb-3"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
+            <div className="flex items-center space-x-2 mb-3">
               <FaCircle className="text-[#9A9FA0] w-1.5 h-1.5" />
-              <span className="text-sm tracking-wider text-[#9A9FA0]">BLOGS & ARTICLES</span>
-            </motion.div>
-            <motion.h2
-              className="text-3xl md:text-4xl font-medium text-[#FFFFFF]"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-            Insights & Updates from the Creare Team
-            </motion.h2>
+              <span className="text-sm font-medium tracking-wider text-[#9A9FA0]">BLOGS & ARTICLES</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-medium text-white max-w-2xl leading-tight">
+              Insights & Updates from the Creare Team
+            </h2>
           </div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            whileHover={{ scale: 1.05 }}
-          >
-            <Link href="/blog" style={{ marginTop: "1.5rem" }} className="text-[#FFC516] mt-4 md:mt-0 underline">
+          <div className="flex shrink-0">
+            <Link 
+              href="/blog" 
+              className="text-[#FFC516] hover:text-yellow-400 transition-colors duration-200 underline underline-offset-4 decoration-1 font-medium"
+            >
               See All Articles
             </Link>
-          </motion.div>
+          </div>
         </motion.div>
 
-        {/* Filter buttons */}
+        {/* Filter Navigation Array */}
         <motion.div
-          className="flex flex-wrap gap-4 mb-10"
+          className="flex flex-wrap gap-3 mb-12"
           ref={filtersRef}
-          initial={{ opacity: 0, y: 50 }}
-          animate={filtersInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={filtersInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
         >
-          {categories.map((category, index) => (
-            <motion.button
-              key={category}
-              onClick={() => setActiveFilter(category)}
-              style={{
-                background:
-                  activeFilter === category
+          {categories.map((category, index) => {
+            const isSelected = activeFilter === category
+            return (
+              <motion.button
+                key={`filter-${category}`}
+                onClick={() => setActiveFilter(category)}
+                style={{
+                  background: isSelected
                     ? "#FFC516"
                     : "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%)",
-                boxShadow: "0px -2px 10px 0px #E9DFFF4D, 0px -2px 40px 0px #BB9BFF26",
-              }}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                activeFilter === category ? "text-[#243241]" : "bg-[#041424] text-[#FFFFFF]"
-              }`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.1 * index }}
-              whileHover={{
-                scale: 1.05,
-                boxShadow: "0px -2px 15px 0px #E9DFFF6D, 0px -2px 50px 0px #BB9BFF46",
-              }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {category.charAt(0).toUpperCase() + category.slice(1)}
-            </motion.button>
-          ))}
+                  boxShadow: isSelected 
+                    ? "0px 4px 20px rgba(255, 197, 22, 0.15)"
+                    : "0px -2px 10px 0px rgba(233, 223, 255, 0.15), 0px -2px 40px 0px rgba(187, 155, 255, 0.05)",
+                }}
+                className={`px-5 py-2.5 rounded-md text-sm font-medium border transition-all duration-200 capitalize ${
+                  isSelected 
+                    ? "text-[#041424] border-[#FFC516]" 
+                    : "text-white border-white/5 hover:border-white/20"
+                }`}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.05 * index }}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {category}
+              </motion.button>
+            )
+          })}
         </motion.div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeFilter}
-            ref={postsRef}
-            initial={{ opacity: 0, y: 50 }}
-            animate={postsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16"
-          >
-            <AnimatePresence>
-              {filteredPosts.map((post, index) => (
-                <motion.div
-                  key={post.slug}
-                  initial={{ opacity: 0, y: 50 }}
-                  className="mb-10"
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    transition: {
-                      duration: 0.5,
-                      delay: 0.1 * (index % 3), // Stagger effect by column
-                    },
-                  }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  layout
-                >
-                  <BlogCard
-                    image={post.image}
-                    date={post.date}
-                    title={post.title}
-                    author="Creare Team"
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </AnimatePresence>
+        {/* Dynamic Card Display Grid */}
+        <motion.div
+          ref={postsRef}
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredPosts.map((post, index) => (
+              <motion.div
+                key={`post-${post.slug}`}
+                layout
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={postsInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
+                exit={{ opacity: 0, scale: 0.92, y: 20 }}
+                transition={{
+                  opacity: { duration: 0.4 },
+                  layout: { type: "spring", stiffness: 260, damping: 30 },
+                  scale: { duration: 0.4 },
+                  y: { duration: 0.3 }
+                }}
+                className="flex flex-col h-full"
+              >
+                <BlogCard
+                  image={post.image}
+                  date={post.date}
+                  title={post.title}
+                  author="Creare Team"
+                />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
 
+        {/* Empty Search Matrix State Block */}
         <AnimatePresence>
           {filteredPosts.length === 0 && (
             <motion.div
-              className="text-center py-16"
-              initial={{ opacity: 0, y: 20 }}
+              className="text-center py-24 border border-dashed border-white/10 rounded-xl bg-white/[0.01]"
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
             >
-              <motion.p
-                className="text-xl text-gray-400"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.2 }}
-              >
+              <p className="text-lg text-gray-400 font-medium">
                 No posts found in this category.
-              </motion.p>
+              </p>
             </motion.div>
           )}
         </AnimatePresence>

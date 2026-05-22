@@ -1,178 +1,178 @@
-"use client"
+"use client";
 
-import React, { useRef } from "react"
-import Image from "next/image"
-import { motion, useInView } from "framer-motion"
+import React, { useRef } from "react";
+import Image from "next/image";
+import { motion, useInView } from "framer-motion";
+
+interface BlogSection {
+  heading?: string;
+  content: string;
+}
+
+const paragraphs: BlogSection[] = [
+  {
+    heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
+  },
+  {
+    heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
+  },
+  {
+    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
+  },
+  {
+    heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
+    content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
+  }
+];
+
+const listItems: string[] = [
+  "Lorem ipsum dolor sit amet",
+  "Non blandit massa enim nec scelerisque",
+  "Neque egestas congue quisque egestas"
+];
 
 export default function BlogPost() {
-  const authorRef = useRef(null)
-  const titleRef = useRef(null)
-  const tagsRef = useRef(null)
-  const imageRef = useRef(null)
-  const contentRef = useRef(null)
-  
-  const authorInView = useInView(authorRef, { once: true, amount: 0.8 })
-  const titleInView = useInView(titleRef, { once: true, amount: 0.8 })
-  const tagsInView = useInView(tagsRef, { once: true, amount: 0.8 })
-  const imageInView = useInView(imageRef, { once: true, amount: 0.3 })
-  const contentInView = useInView(contentRef, { once: true, amount: 0.1 })
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.05 });
 
-  const paragraphs = [
-    {
-      heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
-    },
-    {
-      heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
-    },
-    {
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
-    },
-    {
-      heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.",
-      content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Nisi porta massa nunc. Suspendisse viverra massa id ultrices nisi. At nunc varius adipiscing et in tellus. Nulla natoque venenatis et magna do porttent morbi. Ridiculus mus mauris vitae ultricies leo. Neque egestas congue quisque egestas diam. Risus in hendrerit gravida rutrum quisque non."
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.12, delayChildren: 0.1 }
     }
-  ]
+  };
 
-  const listItems = [
-    "Lorem ipsum dolor sit amet",
-    "Non blandit massa enim nec scelerisque",
-    "Neque egestas congue quisque egestas"
-  ]
+  const fadeUpVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
+  const imageVariants = {
+    hidden: { opacity: 0, y: 40, scale: 0.98 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.8, ease: "easeOut" }
+    }
+  };
 
   return (
-    <div className="bg-[#041424] text-white min-h-screen sidePadding">
-      <div className="">
-        {/* Author Info */}
-        <motion.div 
-          ref={authorRef}
-          className="flex items-center mb-6 mt-14"
-          initial={{ opacity: 0, x: -30 }}
-          animate={authorInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-          transition={{ duration: 0.6 }}
-        >
+    <div className="bg-[#041424] text-white min-h-screen py-16 sidePadding">
+      <motion.div
+        ref={containerRef}
+        className="max-w-4xl mx-auto"
+        variants={containerVariants}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+      >
+        
+        {/* Author Metatag Header Block */}
+        <motion.div className="flex items-center mb-8 mt-6" variants={fadeUpVariants}>
           <motion.div 
-            className="relative w-10 h-10 rounded-full overflow-hidden mr-3"
-            initial={{ scale: 0 }}
-            animate={authorInView ? { scale: 1 } : { scale: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            whileHover={{ scale: 1.1 }}
+            className="relative w-11 h-11 rounded-full overflow-hidden mr-3.5 border border-white/10"
+            whileHover={{ scale: 1.05 }}
+            transition={{ duration: 0.2 }}
           >
-            <img src="/assets/guidPic.png" alt="Andrew Jonson" className="object-cover" />
+            <Image 
+              src="/assets/guidPic.png" 
+              alt="Andrew Jonson profile portrait" 
+              fill
+              className="object-cover" 
+            />
           </motion.div>
           <div>
-            <motion.h3 
-              className="text-[#FFC516] font-medium"
-              initial={{ opacity: 0 }}
-              animate={authorInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
+            <h3 className="text-[#FFC516] font-semibold text-sm tracking-wide">
               Andrew Jonson
-            </motion.h3>
-            <motion.p 
-              className="text-[#9A9FA0] text-sm"
-              initial={{ opacity: 0 }}
-              animate={authorInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
+            </h3>
+            <p className="text-[#9A9FA0] text-xs mt-0.5 font-medium tracking-wide">
               Posted on 17th January 2023
-            </motion.p>
+            </p>
           </div>
         </motion.div>
 
-        {/* Blog Title */}
+        {/* Global Structural Article Title */}
         <motion.h1 
-          ref={titleRef}
-          className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 text-[#FFFFFF]"
-          initial={{ opacity: 0, y: 30 }}
-          animate={titleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          className="text-2xl md:text-4xl font-bold tracking-tight mb-6 text-white leading-tight"
+          variants={fadeUpVariants}
         >
           Step-by-step guide to choosing great font pairs
         </motion.h1>
 
-        {/* Tags */}
-        <motion.div 
-          ref={tagsRef}
-          className="flex items-center mb-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={tagsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-        >
+        {/* Categorization Badges Tag Matrix */}
+        <motion.div className="flex items-center mb-10" variants={fadeUpVariants}>
           <motion.div 
-            className="bg-[#0a1a2a] text-white px-3 py-1 rounded-full flex items-center"
-            whileHover={{ scale: 1.05, backgroundColor: "#0d2035" }}
-            transition={{ duration: 0.2 }}
+            className="bg-white/5 hover:bg-white/10 border border-white/5 text-white px-4 py-1.5 rounded-full flex items-center transition-colors duration-200 cursor-pointer select-none"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <img src="/shuttle.svg" alt="Tag" width={16} height={16} className="mr-2" />
-            <span className="text-sm text-[#FFFFFF]">Startup</span>
+            <div className="relative w-4 h-4 mr-2 opacity-90">
+              <Image src="/shuttle.svg" alt="Rocket shuttle graphic icon marker" fill className="object-contain" />
+            </div>
+            <span className="text-xs font-semibold tracking-wider uppercase text-white">Startup</span>
           </motion.div>
         </motion.div>
 
-        {/* Featured Image */}
+        {/* Hero Featured Graphical Image Canvas */}
         <motion.div 
-          ref={imageRef}
-          className="relative w-full h-[300px] md:h-[700px] mb-8 rounded-lg overflow-hidden"
-          initial={{ opacity: 0, y: 50, scale: 0.95 }}
-          animate={imageInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.95 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          whileHover={{ scale: 1.01 }}
+          className="relative w-full aspect-[16/9] mb-12 rounded-xl overflow-hidden shadow-2xl border border-white/5"
+          variants={imageVariants}
         >
-          <img src="/assets/guidPic.png" alt="Featured Image" className="object-cover" />
+          <Image 
+            src="/assets/guidPic.png" 
+            alt="Step-by-step guide featured graphic layout visualization placeholder" 
+            fill
+            className="object-cover"
+            priority
+          />
         </motion.div>
 
-        {/* Blog Content */}
-        <motion.div 
-          ref={contentRef}
-          className="space-y-6 text-gray-300"
-          initial={{ opacity: 0 }}
-          animate={contentInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        {/* Body Typography Content Arena */}
+        <div className="space-y-8 text-gray-300">
           {paragraphs.map((paragraph, index) => (
-            <React.Fragment key={index}>
+            <motion.div 
+              key={index} 
+              className="space-y-3"
+              variants={fadeUpVariants}
+            >
               {paragraph.heading && (
-                <motion.p 
-                  className="text-[#FFFFFF] font-medium text-[18px] md:text-[20px]"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                >
+                <p className="text-white font-semibold text-lg md:text-xl tracking-tight leading-snug">
                   {paragraph.heading}
-                </motion.p>
+                </p>
               )}
-              <motion.p 
-                className="text-sm text-[#9A9FA0]"
-                initial={{ opacity: 0, y: 20 }}
-                animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-              >
+              <p className="text-sm md:text-base text-[#9A9FA0] leading-relaxed">
                 {paragraph.content}
-              </motion.p>
-            </React.Fragment>
+              </p>
+            </motion.div>
           ))}
 
+          {/* Core Takeaways Structural Segment Bullet Matrix */}
           <motion.ul 
-            className="list-disc pl-5 text-sm space-y-2 text-[#FFFFFF]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={contentInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
+            className="list-none pl-1 space-y-3 pt-4 border-t border-white/5"
+            variants={fadeUpVariants}
           >
             {listItems.map((item, index) => (
               <motion.li 
                 key={index}
-                initial={{ opacity: 0, x: -10 }}
-                animate={contentInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
-                transition={{ duration: 0.3, delay: 0.8 + index * 0.1 }}
-                whileHover={{ x: 5 }}
+                className="flex items-start text-sm md:text-base text-white/90 cursor-default"
+                whileHover={{ x: 4, color: "#FFC516" }}
+                transition={{ duration: 0.15 }}
               >
-                {item}
+                <span className="text-[#FFC516] mr-3 select-none text-xs mt-1.5">•</span>
+                <span className="leading-relaxed">{item}</span>
               </motion.li>
             ))}
           </motion.ul>
-        </motion.div>
-      </div>
+        </div>
+
+      </motion.div>
     </div>
-  )
+  );
 }

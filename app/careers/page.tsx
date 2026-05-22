@@ -1,204 +1,165 @@
-"use client"
+"use client";
 
-import { useRef } from "react"
-import Header from "@/components/header"
-import JobListing from "@/components/job-listing"
-import OurTeam from "@/components/our-team"
-import WhyWorkWithUs from "@/components/why-work-with-us"
-import { FaCircle, FaSearch } from "react-icons/fa"
-import { motion, useInView, AnimatePresence } from "framer-motion"
+import { useRef } from "react";
+import Header from "@/components/header";
+import OurTeam from "@/components/our-team";
+import WhyWorkWithUs from "@/components/why-work-with-us";
+import { FaCircle, FaSearch } from "react-icons/fa";
+import { motion, useInView } from "framer-motion";
 
 const CareersPage = () => {
-  // Refs for scroll animations
-  const headerRef = useRef(null)
-  const searchRef = useRef(null)
-  const jobsRef = useRef(null)
+  // Section layout monitoring refs
+  const headerRef = useRef(null);
+  const searchRef = useRef(null);
+  const jobsRef = useRef(null);
 
-  // Check if elements are in view
-  const headerInView = useInView(headerRef, { once: false, amount: 0.5 })
-  const searchInView = useInView(searchRef, { once: false, amount: 0.5 })
-  const jobsInView = useInView(jobsRef, { once: false, amount: 0.3 })
+  // High-performance viewport entry state flags
+  const headerInView = useInView(headerRef, { once: true, amount: 0.25 });
+  const searchInView = useInView(searchRef, { once: true, amount: 0.25 });
+  const jobsInView = useInView(jobsRef, { once: true, amount: 0.2 });
 
-  // Animation variants
-  const fadeIn = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  }
-
-  const staggerContainer = {
+  // Premium orchestrated transition layouts
+  const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
+        staggerChildren: 0.12,
+        delayChildren: 0.05,
       },
     },
-  }
+  };
 
-  const slideUp = {
-    hidden: { opacity: 0, y: 30 },
+  const fadeInBlur = {
+    hidden: { opacity: 0, y: 35, filter: "blur(6px)" },
     visible: {
       opacity: 1,
       y: 0,
+      filter: "blur(0px)",
       transition: {
         type: "spring",
         stiffness: 100,
-        damping: 15,
+        damping: 18,
       },
     },
-  }
-
-  const jobs = [
-    {
-      title: "Product Designer",
-      description: "We are looking for a product designer with around 2-3 years of experience.",
-      isOnSite: true,
-      isFullTime: true,
-    },
-    {
-      title: "Marketing Manager",
-      description: "We are looking for a product designer with around 2-3 years of experience.",
-      isOnSite: true,
-      isFullTime: true,
-    },
-    {
-      title: "Marketing Manager",
-      description: "We are looking for a product designer with around 2-3 years of experience.",
-      isOnSite: true,
-      isFullTime: true,
-    },
-  ]
+  };
 
   return (
-    <div className="bg-[#041424]">
-      
+    <div className="bg-[#041424] min-h-screen text-white overflow-hidden relative selection:bg-[#FFC516]/30">
       <Header />
-      <div className="bg-[#041424]  text-white sidePadding">
-        <div className="">
-          {/* Header */}
-          <motion.div
-            ref={headerRef}
-            initial="hidden"
-            animate={headerInView ? "visible" : "hidden"}
-            variants={staggerContainer}
-            className="text-center mb-12"
+      
+      {/* Decorative Brand Ambient Lighting Underlay */}
+      <div className="absolute top-[10%] left-[-5%] w-[500px] h-[500px] bg-white/[0.01] rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-[30%] right-[-10%] w-[600px] h-[600px] bg-[#FFC516]/2 rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto sidePadding py-20 md:py-32 relative z-10">
+        
+        {/* Main Header Block Section */}
+        <motion.div
+          ref={headerRef}
+          initial="hidden"
+          animate={headerInView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="text-center mb-16 md:mb-24"
+        >
+          <motion.h1 
+            variants={fadeInBlur} 
+            className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-[#FFFFFF]"
           >
-            <motion.h1 variants={fadeIn} className="text-4xl md:text-5xl font-medium mb-3 mt-10 md:mt-24">
-              Join Our Team
-            </motion.h1>
-            <motion.p variants={fadeIn} className="text-[#FFFFFF]">
-              Empowering Innovation. Driving Success. Be a part of our journey.
-            </motion.p>
-          </motion.div>
-
-          {/* Search Bar */}
-          <motion.div
-            ref={searchRef}
-            initial={{ opacity: 0, y: 30 }}
-            animate={searchInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.8, type: "spring" }}
-            className="bg-[#0e2236] rounded p-2 flex flex-col md:flex-row mb-16"
+            Join Our Team
+          </motion.h1>
+          <motion.p 
+            variants={fadeInBlur} 
+            className="text-white/75 text-base md:text-lg max-w-xl mx-auto font-light leading-relaxed"
           >
-            <div className="flex-1 border-b md:border-b-0 md:border-r border-gray-700 p-3">
-              <p className="text-[#FFC516] text-xs mb-1">Find Open Jobs</p>
-              <input
-                type="text"
-                placeholder="Search by job title/ref. code"
-                className="w-full bg-transparent outline-none text-[#FFFFFF] placeholder-gray-500"
-              />
-            </div>
-            <div className="flex-1 p-3">
-              <p className="text-[#FFC516] text-xs mb-1">Location</p>
-              <input
-                type="text"
-                placeholder="Office, data center, or remote locations"
-                className="w-full bg-transparent outline-none text-[#FFFFFF] placeholder-gray-500"
-              />
-            </div>
-            <div className="flex items-center justify-center p-3">
-              <motion.button
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className="bg-[#FFB800] text-black h-10 w-10 rounded-full flex items-center justify-center"
-              >
-                <FaSearch size={16} />
-              </motion.button>
-            </div>
+            Empowering Innovation. Driving Success. Be a part of our journey toward building the future.
+          </motion.p>
+        </motion.div>
+
+        {/* Interactive Filter/Search Dashboard Element */}
+        <motion.div
+          ref={searchRef}
+          initial={{ opacity: 0, y: 40, filter: "blur(6px)" }}
+          animate={searchInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 40, filter: "blur(6px)" }}
+          transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.1 }}
+          className="bg-gradient-to-b from-[#0A1A2A] to-[#061626] rounded-2xl p-4 flex flex-col md:flex-row gap-3 mb-24 border border-white/10 shadow-2xl backdrop-blur-md relative"
+        >
+          <div className="flex-1 border-b md:border-b-0 md:border-r border-white/10 p-4 transition-all duration-300 focus-within:border-white/20">
+            <p className="text-[#FFC516] text-xs font-bold tracking-widest uppercase mb-2">Find Open Jobs</p>
+            <input
+              type="text"
+              placeholder="Search by job title or keyword..."
+              className="w-full bg-transparent outline-none text-white placeholder-white/25 text-sm md:text-base font-light transition-colors duration-200 focus:placeholder-white/40"
+            />
+          </div>
+          
+          <div className="flex-1 p-4 transition-all duration-300">
+            <p className="text-[#FFC516] text-xs font-bold tracking-widest uppercase mb-2">Location</p>
+            <input
+              type="text"
+              placeholder="Office, remote, or hybrid spots..."
+              className="w-full bg-transparent outline-none text-white placeholder-white/25 text-sm md:text-base font-light transition-colors duration-200 focus:placeholder-white/40"
+            />
+          </div>
+          
+          <div className="flex items-center justify-center p-2 self-stretch md:self-auto">
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="bg-[#FFB800] hover:bg-[#FFC516] text-[#041424] h-12 w-full md:w-14 rounded-xl flex items-center justify-center transition-all duration-300 shadow-lg shadow-[#FFC516]/5 hover:shadow-[#FFC516]/15 cursor-pointer"
+              aria-label="Execute Job Query Search"
+            >
+              <FaSearch size={16} />
+            </motion.button>
+          </div>
+        </motion.div>
+
+        {/* Job Openings Empty State / Results Display Area */}
+        <motion.div
+          ref={jobsRef}
+          initial="hidden"
+          animate={jobsInView ? "visible" : "hidden"}
+          variants={containerVariants}
+          className="bg-[#0A1A2A]/20 border border-white/[0.03] rounded-3xl p-12 md:p-16 text-center max-w-3xl mx-auto backdrop-blur-sm relative"
+        >
+          <motion.div variants={fadeInBlur} className="flex items-center justify-center mb-4">
+            <FaCircle className="text-white/25 w-1.5 h-1.5 mr-2.5 animate-pulse" />
+            <span className="text-xs font-bold uppercase tracking-widest text-white/40">OPPORTUNITIES</span>
           </motion.div>
-
-          {/* Job Listings */}
-          <motion.div
-            ref={jobsRef}
-            initial="hidden"
-            animate={jobsInView ? "visible" : "hidden"}
-            variants={staggerContainer}
-          >
-            <motion.div variants={fadeIn} className="flex items-center mb-2">
-              <FaCircle className="text-[#9A9FA0] w-1.5 h-1.5 mr-2" />
-              <p className="text-xs uppercase tracking-wider text-gray-400">JOB LISTINGS</p>
-            </motion.div>
-            <motion.h2 variants={fadeIn} className="text-2xl font-medium mb-8">
-              Current Opportunities
-            </motion.h2>
-
-            {/* <motion.div variants={staggerContainer} className="space-y-6">
-              {jobs.map((job, index) => (
-                <motion.div
-                  key={index}
-                  variants={slideUp}
-                  whileHover={{
-                    y: -5,
-                    transition: { type: "spring", stiffness: 300 },
-                  }}
-                >
-                  <JobListing
-                    title={job.title}
-                    description={job.description}
-                    isOnSite={job.isOnSite}
-                    isFullTime={job.isFullTime}
-                  />
-                </motion.div>
-              ))}
-            </motion.div> */}
-
-            <div className="text-center text-[#FFC516] ">
-              No job openings for now!
-            </div>
-          </motion.div>
-        </div>
+          
+          <motion.h2 variants={fadeInBlur} className="text-3xl font-black mb-4 tracking-tight text-white">
+            Current Openings
+          </motion.h2>
+          
+          <motion.p variants={fadeInBlur} className="text-[#FFC516] text-base md:text-lg font-semibold tracking-wide">
+            No active job openings available at this moment.
+          </motion.p>
+          <motion.p variants={fadeInBlur} className="text-white/45 text-xs font-light mt-2 max-w-md mx-auto leading-relaxed">
+            Check back soon or follow our social channels for rolling operational updates.
+          </motion.p>
+        </motion.div>
       </div>
 
-      <AnimatePresence>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
-        >
-          <WhyWorkWithUs />
-        </motion.div>
-      </AnimatePresence>
+      {/* Structured Informational Section Appendices */}
+      <motion.div
+        initial={{ opacity: 0, y: 35, filter: "blur(4px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.15 }}
+      >
+        <WhyWorkWithUs />
+      </motion.div>
 
-      <AnimatePresence>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
-        >
-          <OurTeam />
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0, y: 35, filter: "blur(4px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: true, amount: 0.15 }}
+      >
+        <OurTeam />
+      </motion.div>
     </div>
-  )
-}
+  );
+};
 
-export default CareersPage
+export default CareersPage;

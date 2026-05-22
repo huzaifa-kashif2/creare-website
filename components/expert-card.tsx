@@ -1,30 +1,30 @@
-"use client"
+"use client";
 
-import { motion, useInView } from "framer-motion"
-import Image from "next/image"
-import { FiArrowUpRight } from "react-icons/fi"
-import { useRef } from "react"
-import Link from "next/link"
+import { motion, useInView } from "framer-motion";
+import Image from "next/image";
+import { FiArrowUpRight } from "react-icons/fi";
+import { useRef } from "react";
+import Link from "next/link";
 
 interface ExpertiseCardProps {
-  id: number
-  icon: string
-  title: string
-  description: string
-  features: string[]
-  image: string
+  id: number;
+  icon: string;
+  title: string;
+  description: string;
+  features: string[];
+  image: string;
 }
 
-export default function ExpertiseCard({ id, icon, title, description, features, image }: ExpertiseCardProps) {
-  const cardRef = useRef(null)
-  const isInView = useInView(cardRef, { once: true, amount: 0.3 })
+export default function ExpertiseCard({ icon, title, description, features, image }: ExpertiseCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.3 });
 
-  // Animation variants
+  // Core Orchestration Animation Variations
   const cardVariants = {
     hidden: {
       opacity: 0,
       y: 50,
-      scale: 0.95,
+      scale: 0.98,
     },
     visible: {
       opacity: 1,
@@ -37,7 +37,7 @@ export default function ExpertiseCard({ id, icon, title, description, features, 
         delayChildren: 0.2,
       },
     },
-  }
+  };
 
   const contentVariants = {
     hidden: { opacity: 0, x: -20 },
@@ -46,16 +46,15 @@ export default function ExpertiseCard({ id, icon, title, description, features, 
       x: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   const imageVariants = {
-    hidden: { opacity: 0, scale: 1.1 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      scale: 1,
       transition: { duration: 0.7 },
     },
-  }
+  };
 
   const featureVariants = {
     hidden: { opacity: 0, x: -10 },
@@ -64,7 +63,7 @@ export default function ExpertiseCard({ id, icon, title, description, features, 
       x: 0,
       transition: { duration: 0.4 },
     },
-  }
+  };
 
   const buttonVariants = {
     hover: {
@@ -76,12 +75,12 @@ export default function ExpertiseCard({ id, icon, title, description, features, 
     tap: {
       scale: 0.95,
     },
-  }
+  };
 
   return (
     <motion.div
       ref={cardRef}
-      className="w-full max-w-4xl mx-auto overflow-hidden rounded-lg bg-[#0a1625] group"
+      className="w-full max-w-4xl mx-auto overflow-hidden rounded-lg bg-[#0a1625] group border border-white/10"
       style={{
         boxShadow: "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 40px 0px #BB9BFF26, 0px -2px 10px 0px #E9DFFF4D",
       }}
@@ -90,92 +89,90 @@ export default function ExpertiseCard({ id, icon, title, description, features, 
       animate={isInView ? "visible" : "hidden"}
     >
       <div className="flex flex-col md:flex-row">
-        {/* Left content section */}
+        
+        {/* Left Interactive Content Area Container */}
         <motion.div
-          style={{ paddingTop: "15px", paddingLeft: "15px" }}
-          className="w-full md:w-3/5 p-6 md:p-8 flex flex-col justify-between"
+          className="w-full md:w-3/5 p-6 md:p-8 pt-10 pl-6 md:pt-10 md:pl-10 flex flex-col justify-between"
           variants={contentVariants}
         >
-          {/* Icon */}
-          <motion.div
-            className="mb-2"
-            // initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
-            // animate={isInView ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.5, rotate: -180 }}
-            // transition={{ duration: 0.6, delay: 0.3 }}
-            // whileHover={{ scale: 1.1, rotate: 10 }}
-          >
-            <img
+          {/* Dynamic Graphic Asset Wrapper */}
+          <div className="relative w-12 h-12 mb-4">
+            <Image
               src={icon || "/placeholder.svg"}
-              alt="Expertise icon"
-              width={48}
-              height={48}
-              className="text-[#FFB800] mb-4"
+              alt={`${title} structural domain architectural indicator branding representation`}
+              fill
+              className="object-contain"
             />
-          </motion.div>
+          </div>
 
-          {/* Title */}
-          <motion.h2
-            className="text-2xl font-bold text-[#FFFFFF] mb-3"
-            variants={contentVariants}
-            whileHover={{ color: "#FFC516" }}
-            transition={{ duration: 0.2 }}
-          >
-            {title}
-          </motion.h2>
+          {/* Core Descriptive Text Typography Blocks */}
+          <div className="flex flex-col">
+            <motion.h2
+              className="text-2xl font-bold text-white mb-3 transition-colors duration-200 group-hover:text-[#FFC516]"
+              variants={contentVariants}
+            >
+              {title}
+            </motion.h2>
 
-          {/* Description */}
-          <motion.p className="text-[#9A9FA0] text-sm mb-6" variants={contentVariants}>
-            {description}
-          </motion.p>
+            <motion.p className="text-[#9A9FA0] text-sm leading-relaxed mb-6" variants={contentVariants}>
+              {description}
+            </motion.p>
+          </div>
 
-          {/* Features */}
-          <motion.div className="space-y-3 mt-auto" variants={contentVariants}>
+          {/* Checklist Attributes Matrix Layout */}
+          <motion.div className="space-y-3.5 mt-auto" variants={contentVariants}>
             {features?.map((feature, index) => (
               <motion.div
-                key={index}
-                className="flex items-center text-[#FFFFFF]"
+                key={`${feature}-${index}`}
+                className="flex items-center text-white text-sm font-medium tracking-wide gap-3"
                 variants={featureVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                transition={{ delay: 0.5 + index * 0.1 }}
-                whileHover={{ x: 5, color: "#FFC516" }}
+                whileHover={{ x: 4, color: "#FFC516" }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                <motion.div whileHover={{ scale: 1.2, rotate: 360 }} transition={{ duration: 0.3 }}>
-                  <img src="/tick.svg" alt="Feature icon" width={24} height={24} className="mr-2" />
-                </motion.div>
-                {feature}
+                <div className="relative w-5 h-5 flex-shrink-0">
+                  <Image 
+                    src="/tick.svg" 
+                    alt="Execution structural validation element identifier tick mark" 
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                <span>{feature}</span>
               </motion.div>
             ))}
           </motion.div>
         </motion.div>
 
-        {/* Right image section */}
-        <motion.div className="relative w-full md:w-3/5 h-64 md:h-96 " variants={imageVariants}>
-          <motion.div className="relative w-full h-full" whileHover={{ scale: 1.05 }} transition={{ duration: 0.4 }}>
-            <img
+        {/* Right Fluid Visual Asset Wrapper Presentation Panel */}
+        <motion.div className="relative w-full md:w-2/5 h-64 md:h-96 overflow-hidden" variants={imageVariants}>
+          <div className="relative w-full h-full">
+            <Image
               src={image || "/placeholder.svg"}
-              alt="Healthcare professionals"
-              className="object-cover transition-transform duration-500 group-hover:scale-110"
+              alt={`Industrial workplace workspace showcase for domain: ${title}`}
+              fill
+              sizes="(max-w-768px) 100vw, 40vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-          </motion.div>
+          </div>
 
-          {/* Arrow button */}
-          <Link href={"/service"}>
-          <motion.button
-            className="absolute left-[-40] top-[50%] hidden  md:block  w-18 h-18 cursor-pointer hover:bg-[#FFC516] rounded-full bg-white shadow-md transition-colors"
-            aria-label="Learn more about healthcare"
-            variants={buttonVariants}
-            whileHover="hover"
-            whileTap="tap"
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-          >
-            <FiArrowUpRight color="#041424" className="h-6 w-6 m-auto" />
-          </motion.button>
+          {/* Contextual Link Action Navigation Control Box */}
+          <Link href="/service" passHref legacyBehavior>
+            <motion.a
+              className="absolute left-4 md:-left-9 top-1/2 -translate-y-1/2 hidden md:flex w-16 h-16 items-center justify-center cursor-pointer rounded-full bg-white shadow-2xl z-20 border border-gray-100"
+              aria-label={`Navigate details dashboard for ${title}`}
+              variants={buttonVariants}
+              whileHover="hover"
+              whileTap="tap"
+              initial={{ opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+            >
+              <FiArrowUpRight className="h-6 w-6 text-[#041424]" />
+            </motion.a>
           </Link>
         </motion.div>
+
       </div>
     </motion.div>
-  )
+  );
 }

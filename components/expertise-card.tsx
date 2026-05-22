@@ -1,13 +1,11 @@
-"use client"
+"use client";
 
-import { useState, useRef, useEffect } from "react"
-import { motion, AnimatePresence, useInView } from "framer-motion"
-import ExpertiseCard from "./expert-card"
-import { LiaArrowRightSolid } from "react-icons/lia"
-import { LiaArrowLeftSolid } from "react-icons/lia"
-import { FaCircle } from "react-icons/fa"
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import ExpertiseCard from "./expert-card";
+import { LiaArrowRightSolid, LiaArrowLeftSolid } from "react-icons/lia";
+import { FaCircle } from "react-icons/fa";
 
-// Sample data for the expertise cards
 export const expertiseData = [
   {
     id: 1,
@@ -45,65 +43,55 @@ export const expertiseData = [
     features: ["Scaling Strategies", "Market Research"],
     image: "/assets/expertPersonPic1.jpg",
   },
-]
+];
 
 export default function ExpertiseSection() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [width, setWidth] = useState(0)
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-  const cardsRef = useRef(null)
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [cardsToShow, setCardsToShow] = useState<number>(2);
 
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 })
-  const isHeaderInView = useInView(headerRef, { once: true, amount: 0.5 })
-  const areCardsInView = useInView(cardsRef, { once: true, amount: 0.3 })
+  const sectionRef = useRef<HTMLHeadingElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
 
-  // Calculate how many cards to show based on screen width
-  const [cardsToShow, setCardsToShow] = useState(2)
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const isHeaderInView = useInView(headerRef, { once: true, amount: 0.4 });
+  const areCardsInView = useInView(cardsRef, { once: true, amount: 0.2 });
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {
-        setCardsToShow(1)
+        setCardsToShow(1);
       } else {
-        setCardsToShow(2)
+        setCardsToShow(2);
       }
-    }
+    };
 
-    // Set initial value
-    handleResize()
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-    // Add event listener
-    window.addEventListener("resize", handleResize)
-
-    // Cleanup
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
-  const maxIndex = expertiseData.length - cardsToShow
+  // Structural normalization limit values
+  const maxIndex = Math.max(0, expertiseData.length - cardsToShow);
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1))
-  }
+    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1))
-  }
+    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  };
 
-  const visibleCards = expertiseData.slice(currentIndex, currentIndex + cardsToShow)
-
-  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
         duration: 0.6,
-        staggerChildren: 0.2,
+        staggerChildren: 0.15,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -112,163 +100,133 @@ export default function ExpertiseSection() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
-
-  const buttonVariants = {
-    hover: {
-      scale: 1.1,
-      backgroundColor: "#FFC516",
-      color: "#041424",
-      transition: { duration: 0.2 },
-    },
-    tap: {
-      scale: 0.95,
-    },
-  }
-
-  const dotVariants = {
-    active: {
-      scale: 1.2,
-      backgroundColor: "#FFC516",
-      transition: { duration: 0.2 },
-    },
-    inactive: {
-      scale: 1,
-      backgroundColor: "#6B7280",
-      transition: { duration: 0.2 },
-    },
-  }
+  };
 
   return (
     <motion.section
       ref={sectionRef}
-      className="w-full bg-[#041424] text-white sidePadding"
+      className="w-full bg-[#041424] text-white sidePadding py-16 overflow-hidden"
       variants={containerVariants}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
     >
-      <div className="">
-        <motion.div ref={headerRef} className="flex flex-col space-y-2" variants={itemVariants}>
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Section Heading Group */}
+        <motion.div ref={headerRef} className="flex flex-col space-y-2 mb-10" variants={itemVariants}>
           <motion.p
-            className="flex items-center space-x-2 mb-3"
+            className="flex items-center space-x-2 mb-2"
             initial={{ opacity: 0, x: -20 }}
             animate={isHeaderInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
             transition={{ duration: 0.5 }}
           >
             <FaCircle className="text-[#9A9FA0] w-1.5 h-1.5" />
-            <span className="text-sm tracking-wider text-[#9A9FA0]">OUR INDUSTRIES</span>
+            <span className="text-xs font-semibold tracking-widest text-[#9A9FA0] uppercase">
+              Our Industries
+            </span>
           </motion.p>
 
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center gap-4">
             <motion.h2
-              className="text-3xl md:text-4xl font-bold"
+              className="text-3xl md:text-4xl font-medium tracking-tight text-white"
               initial={{ opacity: 0, y: 20 }}
               animate={isHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
             >
               Areas of Expertise
             </motion.h2>
 
+            {/* Slider Controls Trigger Actions */}
             <motion.div
-              className="flex space-x-2"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isHeaderInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              className="flex items-center space-x-3"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={isHeaderInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <motion.button
+              <button
                 onClick={prevSlide}
-                className="p-2 rounded-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-[#0a1625] transition-colors"
-                aria-label="Previous slide"
-                variants={buttonVariants}
-                whileHover="hover"
-                whileTap="tap"
+                className="p-2.5 rounded-full border border-yellow-400/40 text-yellow-400 hover:bg-yellow-400 hover:text-[#041424] hover:border-yellow-400 transition-all duration-200 active:scale-95"
+                aria-label="Previous slide items panel trigger"
               >
-                <LiaArrowLeftSolid size={20} />
-              </motion.button>
-              <motion.button
+                <LiaArrowLeftSolid size={22} />
+              </button>
+              <button
                 onClick={nextSlide}
-                className="p-2 rounded-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-[#0a1625] transition-colors"
-                aria-label="Next slide"
-                variants={buttonVariants}
-                whileHover="hover"
-                whileTap="tap"
+                className="p-2.5 rounded-full border border-yellow-400/40 text-yellow-400 hover:bg-yellow-400 hover:text-[#041424] hover:border-yellow-400 transition-all duration-200 active:scale-95"
+                aria-label="Next slide items panel trigger"
               >
-                <LiaArrowRightSolid size={20} />
-              </motion.button>
+                <LiaArrowRightSolid size={22} />
+              </button>
             </motion.div>
           </div>
 
           <motion.p
-            className="text-[#FFFFFF] max-w-3xl pb-8"
+            className="text-gray-300 max-w-3xl text-sm leading-relaxed pt-2"
             initial={{ opacity: 0, y: 20 }}
             animate={isHeaderInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
           >
-            Whether for small or large-scale projects, we are committed to delivering cutting-edge results, contributing
-            to a more sustainable and innovative energy future.
+            Whether for structured start-up entry strategies or scaling larger network applications, we handle critical paths 
+            to bring your workflow models into stable production execution lines.
           </motion.p>
         </motion.div>
 
+        {/* Carousel Visual Output Track Display Window */}
         <motion.div
           ref={cardsRef}
-          className="relative overflow-hidden"
+          className="relative w-full"
           initial={{ opacity: 0 }}
           animate={areCardsInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              className="flex gap-6"
-              key={currentIndex}
-              initial={{ x: 100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -100, opacity: 0 }}
-              transition={{
-                duration: 0.5,
-                ease: "easeInOut",
-              }}
-            >
-              {visibleCards.map((card, index) => (
-                <motion.div
-                  key={card.id}
-                  className="w-full p-1 md:w-1/2"
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
-                    ease: "easeOut",
-                  }}
-                >
-                  <ExpertiseCard {...card} />
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+          <div className="overflow-hidden w-full px-0.5 py-2">
+            <AnimatePresence mode="wait">
+              <motion.div
+                className="flex w-full gap-6"
+                key={currentIndex}
+                initial={{ x: 40, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: -40, opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
+              >
+                {expertiseData
+                  .slice(currentIndex, currentIndex + cardsToShow)
+                  .map((card) => (
+                    <div
+                      key={card.id}
+                      className="w-full flex-shrink-0 md:w-[calc(50%-12px)] transition-all"
+                    >
+                      <ExpertiseCard {...card} />
+                    </div>
+                  ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </motion.div>
 
+        {/* Slider Indicator Navigation Layout Matrix */}
         <motion.div
-          className="flex justify-center mt-8 space-x-2"
-          initial={{ opacity: 0, y: 20 }}
-          animate={areCardsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
+          className="flex justify-center mt-10 space-x-2.5"
+          initial={{ opacity: 0, y: 15 }}
+          animate={areCardsInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
         >
-          {expertiseData.map((_, index) => (
-            <motion.button
-              key={index}
-              onClick={() => setCurrentIndex(index)}
-              className={`h-2 w-2 rounded-full ${
-                index >= currentIndex && index < currentIndex + cardsToShow ? "bg-yellow-400" : "bg-gray-600"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-              variants={dotVariants}
-              animate={index >= currentIndex && index < currentIndex + cardsToShow ? "active" : "inactive"}
-              whileHover={{ scale: 1.3 }}
-              whileTap={{ scale: 0.9 }}
-            />
-          ))}
+          {Array.from({ length: maxIndex + 1 }).map((_, index) => {
+            const isActive = index === currentIndex;
+            return (
+              <button
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+                  isActive ? "w-6 bg-[#FFC516]" : "w-2 bg-gray-600 hover:bg-gray-400"
+                }`}
+                aria-label={`Navigate explicitly to slide group identifier window line ${index + 1}`}
+              />
+            );
+          })}
         </motion.div>
+
       </div>
     </motion.section>
-  )
+  );
 }

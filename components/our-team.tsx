@@ -1,136 +1,129 @@
 "use client";
 
-import { FaCircle } from "react-icons/fa";
+import React, { useRef, useState } from "react";
+import { FaCircle, FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FiPlus, FiX } from "react-icons/fi";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
-import { FiPlus, FiX } from "react-icons/fi";
 
-const TeamMember = ({
-  image,
-  name,
-  position,
-  index,
-}: {
+interface MemberProps {
   image: string;
   name: string;
   position: string;
   index: number;
-}) => {
-  const memberRef = useRef(null);
-  const isInView = useInView(memberRef, { once: true, amount: 0.2 });
+}
+
+const TeamMember = ({ image, name, position, index }: MemberProps) => {
+  const memberRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(memberRef, { once: true, amount: 0.15 });
   const [showSocials, setShowSocials] = useState(false);
+
+  // Smooth slide-up fade entry configuration
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: [0.215, 0.61, 0.355, 1], delay: index * 0.1 },
+    },
+  };
 
   return (
     <motion.div
       ref={memberRef}
-      className="bg-[#243241] rounded-[8px] relative overflow-hidden"
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-      transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-      whileHover={{ y: -10, transition: { duration: 0.3 } }}
+      variants={cardVariants}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+      className="bg-[#122232] rounded-xl relative overflow-hidden border border-white/5 shadow-xl group"
     >
-      <div>
+      {/* Visual Media Container */}
+      <div className="aspect-square relative w-full overflow-hidden bg-[#1a2d3f]">
         <motion.div
-          className="aspect-square relative"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.3 }}
+          whileHover={{ scale: 1.04 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full h-full relative"
         >
-          <img
+          <Image
             src={image || "/placeholder.svg"}
             alt={name}
-            className="object-cover grayscale rounded-[8px]"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+            priority={index < 3}
           />
-          <motion.div
-            className="absolute inset-0 bg-[#FFC516] rounded-[8px]"
-            initial={{ opacity: 0 }}
-            whileHover={{
-              opacity: 0.2,
-              transition: { duration: 0.3 },
-            }}
-          />
+          {/* Theme overlay on hover */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         </motion.div>
 
+        {/* Social Sharing Overlay Menu */}
+        <AnimatePresence>
+          {showSocials && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, x: 10 }}
+              animate={{ opacity: 1, scale: 1, x: 0 }}
+              exit={{ opacity: 0, scale: 0.9, x: 10 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="absolute right-4 bottom-16 flex flex-col space-y-2.5 items-center z-20"
+            >
+              <motion.a
+                whileHover={{ scale: 1.12, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                href="#"
+                className="bg-white/90 backdrop-blur-md p-2.5 rounded-full text-[#041424] hover:bg-[#FFC516] hover:text-[#041424] shadow-lg transition-colors duration-200"
+              >
+                <FaLinkedinIn size={15} />
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.12, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                href="#"
+                className="bg-white/90 backdrop-blur-md p-2.5 rounded-full text-[#041424] hover:bg-[#FFC516] hover:text-[#041424] shadow-lg transition-colors duration-200"
+              >
+                <FaFacebookF size={15} />
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.12, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                href="#"
+                className="bg-white/90 backdrop-blur-md p-2.5 rounded-full text-[#041424] hover:bg-[#FFC516] hover:text-[#041424] shadow-lg transition-colors duration-200"
+              >
+                <FaInstagram size={15} />
+              </motion.a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Floating Menu Toggle Button */}
         <motion.div
-          className="p-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setShowSocials(!showSocials)}
+          className={`absolute bottom-4 right-4 rounded-full cursor-pointer p-2.5 text-[#041424] shadow-xl z-30 transition-colors duration-300 ${
+            showSocials ? "bg-[#FFC516]" : "bg-white hover:bg-[#FFC516]"
+          }`}
         >
-          <motion.h3
-            className="font-medium text-lg"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
-          >
-            {name}
-          </motion.h3>
-          <motion.p
-            className="text-sm text-[#9A9FA0]"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
-          >
-            {position}
-          </motion.p>
+          {showSocials ? <FiX size={18} /> : <FiPlus size={18} />}
         </motion.div>
       </div>
 
-      {/* Social Icons */}
-      <AnimatePresence>
-        {showSocials && (
-          <motion.div
-            className="absolute right-6 bottom-28 flex flex-col space-y-3 items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.3 }}
-          >
-            <motion.a
-              href="#"
-              className="bg-white p-2 rounded-full text-[#041424] hover:bg-[#FFC516] transition-colors duration-300"
-              whileHover={{ scale: 1.1 }}
-            >
-              <FaLinkedinIn size={16} />
-            </motion.a>
-            <motion.a
-              href="#"
-              className="bg-white p-2 rounded-full text-[#041424] hover:bg-[#FFC516] transition-colors duration-300"
-              whileHover={{ scale: 1.1 }}
-            >
-              <FaFacebookF size={16} />
-            </motion.a>
-            <motion.a
-              href="#"
-              className="bg-white p-2 rounded-full text-[#041424] hover:bg-[#FFC516] transition-colors duration-300"
-              whileHover={{ scale: 1.1 }}
-            >
-              <FaInstagram size={16} />
-            </motion.a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Toggle Button */}
-      <div
-        className={`absolute bottom-16 right-6 bg-${showSocials ? `[#FFC516]` : `[#FFFFFF]`} rounded-full cursor-pointer p-2 text-[#041424] transition-colors duration-300`}
-        onClick={() => setShowSocials(!showSocials)}
-      >
-        {showSocials ? <FiX size={20} /> : <FiPlus size={20} />}
+      {/* Information Meta Layer */}
+      <div className="p-5 space-y-1.5 bg-gradient-to-b from-[#122232] to-[#0d1b2a]">
+        <h3 className="font-medium text-lg text-white group-hover:text-[#FFC516] transition-colors duration-300 tracking-tight">
+          {name}
+        </h3>
+        <p className="text-xs md:text-sm text-[#9A9FA0] leading-snug line-clamp-2 min-h-[40px]">
+          {position}
+        </p>
       </div>
     </motion.div>
   );
 };
 
-const OurTeam = () => {
-  const headerRef = useRef(null);
-  const titleRef = useRef(null);
-  const gridRef = useRef(null);
-
-  const headerInView = useInView(headerRef, { once: true, amount: 0.5 });
-  const titleInView = useInView(titleRef, { once: true, amount: 0.5 });
-  const gridInView = useInView(gridRef, { once: true, amount: 0.1 });
+export default function OurTeam() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: 0.1 });
 
   const teamMembers = [
     {
@@ -156,68 +149,48 @@ const OurTeam = () => {
   ];
 
   return (
-    <section className="bg-[#041424] text-white sidePadding py-16">
-      <div className="">
-        {/* Header Section */}
-        <motion.div
-          ref={headerRef}
-          className="flex justify-center items-center space-x-2 mb-4"
-          initial={{ opacity: 0, y: -20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-          transition={{ duration: 0.5 }}
-        >
+    <section ref={containerRef} className="bg-[#041424] text-white sidePadding py-20 relative overflow-hidden">
+      {/* Subtle ambient lighting layer */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#FFC516]/5 blur-[150px] rounded-full pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col items-center justify-center text-center mb-16 space-y-3">
           <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={
-              headerInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }
-            }
-            transition={{ duration: 0.5, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center space-x-2.5 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full"
           >
-            <FaCircle className="text-[#9A9FA0] w-1.5 h-1.5" />
+            <FaCircle className="text-[#FFC516] w-1.5 h-1.5 animate-pulse" />
+            <span className="text-xs font-semibold tracking-widest text-[#9A9FA0] uppercase">
+              Our Team
+            </span>
           </motion.div>
-          <motion.span
-            className="text-sm tracking-wider text-[#9A9FA0]"
-            initial={{ opacity: 0, x: -10 }}
-            animate={
-              headerInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }
-            }
-            transition={{ duration: 0.5, delay: 0.3 }}
+
+          <motion.h2
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="text-3xl md:text-4xl font-normal text-white tracking-tight max-w-2xl"
           >
-            OUR TEAM
-          </motion.span>
-        </motion.div>
+            Strategic Solutions for <span className="text-[#FFC516]">Business Growth</span>
+          </motion.h2>
+        </div>
 
-        <motion.h1
-          ref={titleRef}
-          className="text-2xl md:text-3xl font-medium text-center mb-12 text-[#FFFFFF]"
-          initial={{ opacity: 0, y: 30 }}
-          animate={titleInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          Strategic Solutions for Business Growth
-        </motion.h1>
-
-        {/* Team Grid */}
-        <motion.div
-          ref={gridRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial={{ opacity: 0 }}
-          animate={gridInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
+        {/* Members Layout Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {teamMembers.map((member, index) => (
             <TeamMember
-              key={index}
+              key={member.name + index}
               image={member.image}
               name={member.name}
               position={member.position}
               index={index}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
-};
-
-export default OurTeam;
+}

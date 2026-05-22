@@ -1,3 +1,4 @@
+import React from "react";
 import Image from "next/image";
 
 interface Service {
@@ -9,8 +10,14 @@ interface ServicesGridSectionProps {
   title: string;
   subtitle: string;
   services: Service[];
-  gridCols?: 3 | 4; // Default 3
+  gridCols?: 3 | 4; // Default is 3
 }
+
+// Safer static token lookup dictionary for Tailwind compilation stability
+const gridLayoutMap = {
+  3: "grid-cols-1 sm:grid-cols-2 md:grid-cols-3",
+  4: "grid-cols-1 sm:grid-cols-2 md:grid-cols-4",
+};
 
 export function ServicesGridSection({
   title,
@@ -21,36 +28,30 @@ export function ServicesGridSection({
   return (
     <section className="py-20 bg-[#041424] sidePadding">
       <div>
-        {/* Header */}
-        <div className="mb-8">
+        {/* Core Header Layout Block */}
+        <div className="mb-12">
           <div className="flex items-center space-x-2 mb-3">
-            <span className="text-sm tracking-wider text-[#9A9FA0]">
+            <span className="text-sm tracking-wider text-[#9A9FA0] uppercase">
               OUR SERVICES
             </span>
             <Image
               src="/line.svg"
-              alt="line"
+              alt="Decorative separator"
               width={100}
               height={10}
               className="object-contain"
             />
           </div>
-          <h2 className="text-3xl md:text-4xl text-[#FFFFFF] font-medium">
+          <h2 className="text-3xl md:text-4xl text-[#FFFFFF] font-medium leading-tight">
             {title}
           </h2>
-          <div className="text-[#C8CACC] text-lg mb-12 max-w-4xl mt-4">
+          <p className="text-[#C8CACC] text-lg mt-4 max-w-4xl leading-relaxed">
             {subtitle}
-          </div>
+          </p>
         </div>
 
-        {/* Dynamic Grid */}
-        <div
-          className={`grid gap-8 ${
-            gridCols === 4
-              ? "md:grid-cols-4 sm:grid-cols-2"
-              : "md:grid-cols-3 sm:grid-cols-2"
-          }`}
-        >
+        {/* Compile-Safe Grid Wrapper */}
+        <div className={`grid gap-8 ${gridLayoutMap[gridCols]}`}>
           {services.map((service, index) => (
             <div
               key={index}
@@ -61,18 +62,17 @@ export function ServicesGridSection({
                   0px -2px 10px 0px #E9DFFF4D
                 `,
               }}
-              className="bg-[#041424] border p-6 rounded-[10px] flex justify-center flex-col transition-colors"
+              className="bg-[#041424] border border-[#243241] p-6 rounded-[10px] flex flex-col justify-center transition-colors duration-300 hover:border-[#354659]"
             >
-              <div className="mb-6">
+              <div className="mb-6 relative w-12 h-12">
                 <Image
                   src={service.src}
-                  alt={service.title}
-                  width={48}
-                  height={48}
-                  className="w-12 h-12"
+                  alt={`${service.title} icon`}
+                  fill
+                  className="object-contain"
                 />
               </div>
-              <h3 className="text-[#FFFFFF] text-lg font-medium mb-4 leading-tight">
+              <h3 className="text-[#FFFFFF] text-lg font-medium leading-tight">
                 {service.title}
               </h3>
             </div>

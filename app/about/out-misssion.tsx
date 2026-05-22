@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import Link from "next/link";
 import CountUp from "react-countup";
@@ -10,213 +9,227 @@ import CountUp from "react-countup";
 export default function OurMission() {
   const [activeTab, setActiveTab] = useState("mission");
 
+  // Premium Animation Orchestrations
   const tabVariants = {
-    inactive: { opacity: 0.7 },
-    active: { opacity: 1 },
-  };
-
-  const underlineVariants = {
-    inactive: { width: 0 },
-    active: { width: "100%" },
+    inactive: { opacity: 0.5, scale: 0.98 },
+    active: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 25 } },
   };
 
   const contentVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    hidden: { opacity: 0, y: 20, filter: "blur(4px)" },
+    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+    exit: { opacity: 0, y: -15, filter: "blur(4px)", transition: { duration: 0.25, ease: "easeInOut" } },
   };
 
-  const statsVariants = {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        delay: 0.3,
-      },
-    },
+  const cardContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
+  };
+
+  const cardItemVariants = {
+    hidden: { opacity: 0, y: 20, scale: 0.98 },
+    visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 200, damping: 22 } },
   };
 
   return (
-    <main className=" bg-[#041424] text-[#FFFFFF] relative sidePadding">
-      <div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Left side - Image */}
-          <motion.div
-            className="relative h-[300px] md:h-[550px] rounded-md"
-            transition={{ duration: 0.7, delay: 0.2 }}
-            whileHover={{ scale: 1.02 }}
-          >
-            <img
-              src="/assets/our-mission.jpg"
-              alt="Business meeting"
-              className="object-cover"
-            />
+    <main className="bg-[#041424] text-[#FFFFFF] relative sidePadding py-20 md:py-28 overflow-hidden selection:bg-[#FFC516]/30">
+      
+      {/* Decorative Radial Background Ambient Glows */}
+      <div className="absolute top-1/4 left-[-10%] w-[500px] h-[500px] bg-[#FFC516]/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-[-10%] w-[400px] h-[400px] bg-white/[0.02] rounded-full blur-[100px] pointer-events-none" />
 
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center">
+          
+          {/* Left Side - Cinematic Image Showcase with Floating Stats Dashboard */}
+          <motion.div
+            className="relative h-[380px] md:h-[580px] w-full rounded-2xl overflow-visible group"
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {/* Visual Framing Accent Brackets */}
+            <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-[#FFC516]/30 rounded-tl-xl pointer-events-none group-hover:-top-1 group-hover:-left-1 transition-all duration-300" />
+            <div className="absolute -bottom-3 -left-3 w-12 h-12 border-b-2 border-l-2 border-white/10 rounded-bl-xl pointer-events-none" />
+
+            <div className="w-full h-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl relative">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/40 via-transparent to-transparent z-10 pointer-events-none mix-blend-multiply" />
+              <motion.img
+                src="/assets/our-mission.jpg"
+                alt="Business meeting exploring technical framework solutions"
+                className="w-full h-full object-cover object-center rounded-2xl filter contrast-[1.02] brightness-[0.95]"
+                whileHover={{ scale: 1.03 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </div>
+
+            {/* Micro-interactive Ambient Pulse Effect */}
+            <div className="absolute bottom-[-10px] right-[-10px] w-[180px] h-[110px] bg-[#FFC516] opacity-10 blur-2xl rounded-full pointer-events-none group-hover:scale-125 transition-transform duration-700 hidden lg:block" />
+
+            {/* Premium Stat Box */}
             <motion.div
-              className="w-fit p-3 absolute z-50 hidden lg:block bottom-[-20px] right-[-20px] rounded-[8px] bg-[#FFC516]"
+              className="w-[200px] p-6 absolute z-20 hidden lg:block bottom-[-25px] right-[-25px] rounded-2xl bg-[#FFC516] border border-white/20"
               style={{
-                boxShadow:
-                  "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 40px 0px #BB9BFF26, 0px -2px 10px 0px #E9DFFF4D",
+                boxShadow: "0px 20px 40px rgba(4, 20, 36, 0.3), inset 0px 1px 1px rgba(255, 255, 255, 0.4)",
               }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.8 }}
+              initial={{ opacity: 0, scale: 0.85, y: 30 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3, type: "spring", stiffness: 160, damping: 18 }}
               whileHover={{
-                y: -5,
-                boxShadow:
-                  "0px 0.5px 0px 0px #FFFFFF80 inset, 0px -2px 50px 0px #BB9BFF40, 0px -2px 15px 0px #E9DFFF60",
+                y: -6,
+                scale: 1.02,
+                boxShadow: "0px 25px 50px rgba(4, 20, 36, 0.45), inset 0px 1px 1px rgba(255, 255, 255, 0.5)",
               }}
             >
-              <motion.div
-                className="text-[#041424] text-center text-2xl font-medium"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.5 }}
-              >
-                <CountUp end={150} duration={4} />+
-              </motion.div>
-              <motion.div
-                className="text-[#041424] text-xs mb-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.2, duration: 0.5 }}
-              >
+              <div className="text-[#041424] text-center text-4xl font-extrabold tracking-tight mb-0.5 font-sans">
+                <CountUp end={150} duration={2.5} enableScrollSpy scrollSpyOnce />+
+              </div>
+              <div className="text-[#041424] text-center text-[11px] font-bold uppercase tracking-widest leading-snug opacity-95">
                 Projects Completed
-              </motion.div>
+              </div>
             </motion.div>
           </motion.div>
 
-          {/* Right side - Content */}
-          <div className=" flex flex-col justify-between">
+          {/* Right Side - Dynamic Premium Narrative Content Container */}
+          <div className="flex flex-col justify-between h-full min-h-[440px] py-1">
             <div>
-              {/* Tabs */}
-              <div className="flex justify-between mb-8">
+              {/* Premium Segmented Controls Nav Navigation Tabs */}
+              <div className="inline-flex bg-white/[0.03] p-1 rounded-xl border border-white/[0.06] mb-10 max-w-full overflow-x-auto scrollbar-none backdrop-blur-md">
                 {[
                   { id: "mission", label: "Our Mission" },
                   { id: "vision", label: "Our Vision" },
                   { id: "values", label: "Core Values" },
                 ].map((tab) => (
-                  <div
+                  <button
                     key={tab.id}
-                    className="relative cursor-pointer"
+                    className="relative px-6 py-2.5 rounded-lg text-sm md:text-base font-semibold tracking-wide transition-colors duration-300 outline-none focus:none select-none cursor-pointer"
                     onClick={() => setActiveTab(tab.id)}
                   >
-                    <motion.div
+                    <motion.span
                       variants={tabVariants}
                       initial="inactive"
                       animate={activeTab === tab.id ? "active" : "inactive"}
-                      className={`text-lg text-${activeTab === tab.id ? "[#FFC516]" : "[#FFFFFF]"} font-medium pb-2`}
+                      className={`relative z-10 block transition-colors duration-300 ${
+                        activeTab === tab.id ? "text-[#041424]" : "text-white hover:text-white/90"
+                      }`}
                     >
                       {tab.label}
-                    </motion.div>
-                    <motion.div
-                      variants={underlineVariants}
-                      initial="inactive"
-                      animate={activeTab === tab.id ? "active" : "inactive"}
-                      className="absolute bottom-0 left-0 h-0.5 bg-yellow-400"
-                      transition={{ duration: 0.3 }}
-                    />
-                  </div>
+                    </motion.span>
+                    
+                    {activeTab === tab.id && (
+                      <motion.div
+                        layoutId="activeTabPill"
+                        className="absolute inset-0 bg-[#FFC516] rounded-lg shadow-md"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                  </button>
                 ))}
               </div>
 
-              {/* Content */}
-              <motion.div
-                key={activeTab}
-                variants={contentVariants}
-                initial="hidden"
-                animate="visible"
-              >
-                {activeTab === "mission" && (
-                  <div className="space-y-6">
-                    <p className="text-[#FFFFFF]">
-                      To deliver tailored solutions that solve real challenges,
-                      fuel innovation, and drive sustainable, competitive
-                      growth. To deliver tailored solutions that solve real
-                      challenges, fuel innovation, and drive sustainable,
-                      competitive growth.
-                    </p>
-                    <p className="text-[#FFFFFF]">
-                      To deliver tailored solutions that solve real challenges,
-                      fuel innovation, and drive sustainable, competitive
-                      growth. To deliver tailored solutions that solve real
-                      challenges, fuel innovation, and drive sustainable,
-                      competitive growth.
-                    </p>
-                  </div>
-                )}
-                {activeTab === "vision" && (
-                  <div className="space-y-6 text-[#FFFFFF]">
-                    <p>
-                   To be the go-to consulting partner for transformative business success in MENA and beyond. To be the go-to consulting partner for transformative business success in MENA and beyond.
-                    </p>
-                    <p className="text-[#FFFFFF]">
-                   To deliver tailored solutions that solve real challenges, fuel innovation, and drive sustainable, competitive growth.To deliver tailored solutions that solve real challenges, fuel innovation, and drive sustainable, competitive growth.
-                    </p>
-                  </div>
-                )}
-              {activeTab === "values" && (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-    <div>
-      <div className="flex gap-2 mb-4">
-        <img src="/innovation.svg" height={32} width={32} alt="Innovation" />
-        <span className="font-semibold">Innovation:</span>
-      </div>
-      <div>We embrace change and future-ready thinking.</div>
-    </div>
+              {/* Smooth Animated Height Variable Display Deck */}
+              <motion.div layout className="relative min-h-[240px]">
+                <AnimatePresence mode="wait">
+                  {activeTab === "mission" && (
+                    <motion.div
+                      key="mission"
+                      variants={contentVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      className="space-y-6 text-white/80 text-base md:text-lg leading-relaxed font-light"
+                    >
+                      <p>
+                        To deliver tailored solutions that solve real challenges,
+                        fuel innovation, and drive sustainable, competitive
+                        growth. To deliver tailored solutions that solve real
+                        challenges, fuel innovation, and drive sustainable,
+                        competitive growth.
+                      </p>
+                      <p>
+                        To deliver tailored solutions that solve real challenges,
+                        fuel innovation, and drive sustainable, competitive
+                        growth. To deliver tailored solutions that solve real
+                        challenges, fuel innovation, and drive sustainable,
+                        competitive growth.
+                      </p>
+                    </motion.div>
+                  )}
 
-    <div>
-      <div className="flex gap-2 mb-4">
-        <img src="/integrity.svg" height={32} width={32} alt="Integrity" />
-        <span className="font-semibold">Integrity:</span>
-      </div>
-      <div>We deliver with transparency and trust.</div>
-    </div>
+                  {activeTab === "vision" && (
+                    <motion.div
+                      key="vision"
+                      variants={contentVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      className="space-y-6 text-white/80 text-base md:text-lg leading-relaxed font-light"
+                    >
+                      <p>
+                        To be the go-to consulting partner for transformative business success in MENA and beyond. To be the go-to consulting partner for transformative business success in MENA and beyond.
+                      </p>
+                      <p>
+                        To deliver tailored solutions that solve real challenges, fuel innovation, and drive sustainable, competitive growth.To deliver tailored solutions that solve real challenges, fuel innovation, and drive sustainable, competitive growth.
+                      </p>
+                    </motion.div>
+                  )}
 
-    <div>
-      <div className="flex gap-2 mb-4">
-        <img src="/collaboration.svg" height={32} width={32} alt="Collaboration" />
-        <span className="font-semibold">Collaboration:</span>
-      </div>
-      <div>We work as partners, not just advisors.</div>
-    </div>
-
-    <div>
-      <div className="flex gap-2 mb-4">
-        <img src="/excellence.svg" height={32} width={32} alt="Excellence" />
-        <span className="font-semibold">Excellence:</span>
-      </div>
-      <div>We aim for measurable, meaningful results.</div>
-    </div>
-  </div>
-)}
-
+                  {activeTab === "values" && (
+                    <motion.div
+                      key="values"
+                      variants={cardContainerVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"
+                    >
+                      {[
+                        { src: "/innovation.svg", title: "Innovation", desc: "We embrace change and future-ready thinking." },
+                        { src: "/integrity.svg", title: "Integrity", desc: "We deliver with transparency and trust." },
+                        { src: "/collaboration.svg", title: "Collaboration", desc: "We work as partners, not just advisors." },
+                        { src: "/excellence.svg", title: "Excellence", desc: "We aim for measurable, meaningful results." }
+                      ].map((val, idx) => (
+                        <motion.div 
+                          key={idx} 
+                          variants={cardItemVariants}
+                          whileHover={{ y: -4, backgroundColor: "rgba(255,255,255,0.05)", borderColor: "rgba(255,255,255,0.15)" }}
+                          className="p-5 rounded-xl bg-gradient-to-br from-white/[0.02] to-white/[0.01] border border-white/[0.06] shadow-lg transition-all duration-300 backdrop-blur-sm"
+                        >
+                          <div className="flex items-center gap-3.5 mb-2.5">
+                            <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.05]">
+                              <img src={val.src} height={24} width={24} alt={val.title} className="opacity-95 brightness-110" />
+                            </div>
+                            <span className="font-bold text-[#FFC516] text-base tracking-wide">{val.title}</span>
+                          </div>
+                          <div className="text-sm text-white/70 font-light leading-relaxed pl-0.5">{val.desc}</div>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </motion.div>
             </div>
-            {/* Stats and CTA */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+
+            {/* Premium Button Action Deck */}
+            <div className="pt-8 mt-6">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                viewport={{ once: false, amount: 0.5 }}
-                className="mt-8"
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                <Link
+                  href="/service"
+                  className="group bg-[#FFC516] hover:bg-[#FFB800] text-[#041424] font-bold text-sm md:text-base rounded-lg py-3.5 px-8 inline-flex items-center gap-3.5 transition-all duration-300 shadow-xl shadow-[#FFC516]/5 hover:shadow-[#FFC516]/15 hover:-translate-y-0.5 select-none"
                 >
-                  <Link
-                    href="/service"
-                    className="bg-[#FFC516] hover:bg-yellow-500 text-[#09141E] font-medium rounded-[4px] py-2 px-6 inline-flex items-center gap-2 transition-all duration-300"
-                  >
-                    <span className="text-[#09141E]">Discover More</span>
-                    <FaArrowRight className="text-sm" />
-                  </Link>
-                </motion.div>
+                  <span className="tracking-wide">Discover More</span>
+                  <FaArrowRight className="text-xs group-hover:translate-x-1.5 transition-transform duration-300 ease-out" />
+                </Link>
               </motion.div>
             </div>
+
           </div>
         </div>
       </div>

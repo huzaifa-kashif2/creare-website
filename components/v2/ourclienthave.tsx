@@ -1,51 +1,52 @@
+import React from "react";
 import Image from "next/image";
 
-interface Service {
-  title: string;
-  src: string;
+interface AchievementItem {
+  number: string;
+  description: string;
 }
 
-interface ServicesGridSectionProps {
+interface OurClientHaveProps {
   title: string;
-  items: any;
-  gridCols?: 3 | 4; // Default 3
+  items: AchievementItem[];
+  gridCols?: 3 | 4; // Default is 3
 }
+
+// Compile-safe lookup map for static Tailwind analysis
+const gridLayoutMap = {
+  3: "grid-cols-1 sm:grid-cols-2 md:grid-cols-3",
+  4: "grid-cols-1 sm:grid-cols-2 md:grid-cols-4",
+};
 
 export function OurClientHave({
   title,
   items,
   gridCols = 3,
-}: ServicesGridSectionProps) {
+}: OurClientHaveProps) {
   return (
     <section className="py-20 bg-[#041424] sidePadding">
       <div>
-        {/* Header */}
-        <div className="mb-8">
+        {/* Core Block Header */}
+        <div className="mb-12">
           <div className="flex items-center space-x-2 mb-3">
-            <span className="text-sm tracking-wider text-[#9A9FA0]">
-              ACHIEVEMENTS{" "}
+            <span className="text-sm tracking-wider text-[#9A9FA0] uppercase">
+              ACHIEVEMENTS
             </span>
             <Image
               src="/line.svg"
-              alt="line"
+              alt="Section divider line"
               width={100}
               height={10}
               className="object-contain"
             />
           </div>
-          <h2 className="text-3xl md:text-4xl text-[#FFFFFF] font-medium">
+          <h2 className="text-3xl md:text-4xl text-[#FFFFFF] font-medium leading-tight">
             {title}
           </h2>
         </div>
 
-        {/* Dynamic Grid */}
-        <div
-          className={`grid gap-8 ${
-            gridCols === 4
-              ? "md:grid-cols-4 sm:grid-cols-2"
-              : "md:grid-cols-3 sm:grid-cols-2"
-          }`}
-        >
+        {/* Compile-Safe Fluid Grid Wrapper */}
+        <div className={`grid gap-8 ${gridLayoutMap[gridCols]}`}>
           {items.map((service, index) => (
             <div
               key={index}
@@ -56,14 +57,14 @@ export function OurClientHave({
                   0px -2px 10px 0px #E9DFFF4D
                 `,
               }}
-              className="bg-[#041424] border p-10 rounded-[10px] flex justify-center flex-col transition-colors"
+              className="bg-[#041424] border border-[#243241] p-10 rounded-[10px] flex flex-col justify-center items-center text-center transition-colors duration-300 hover:border-[#354659]"
             >
-              <h3 className="text-[#FFFFFF] font-bold text-center text-3xl mb-6  leading-tight">
+              <h3 className="text-[#FFFFFF] font-bold text-3xl mb-4 leading-tight">
                 {service.number}
               </h3>
-              <div className="text-[#FFFFFF] text-center text-lg font-medium leading-tight">
-                {service?.description}{" "}
-              </div>
+              <p className="text-[#FFFFFF] text-lg font-medium leading-relaxed">
+                {service.description}
+              </p>
             </div>
           ))}
         </div>
