@@ -51,6 +51,38 @@ export default function BlogSection() {
       slug: "diversification-investment-portfolios",
       author: "By Creare’s Team",
     },
+    {
+      image: "/assets/blog-featured.jpg",
+      date: "23 May 2026",
+      title: "Altibbi Almost Died 3 Times: The Journey to Becoming MENA's Largest Digital Health Platform",
+      excerpt: "The incredible evolution of how a digital health startup faced collapse multiple times before scaling across the Middle East and North Africa.",
+      slug: "altibbi-journey-mena-digital-health",
+      author: "By Creare’s Team",
+    },
+    {
+      image: "/assets/log-main.jpg",
+      date: "23 May 2026",
+      title: "Mistake Analysis: Why Chasing Features Instead of Focus Almost Shuts Down Growth",
+      excerpt: "Amassing 250,000 daily users means nothing without a clear monetization structure. Discover why growth without a business model fails.",
+      slug: "growth-without-revenue-business-model-mistakes",
+      author: "By Creare’s Team",
+    },
+    {
+      image: "/assets/blog-featured.jpg",
+      date: "23 May 2026",
+      title: "What Actually Worked: Designing Systems for Trust, Telehealth, and Anonymity",
+      excerpt: "How tailoring content built deep market trust and introducing seamless anonymous telehealth monetization drove rapid regional adoption.",
+      slug: "telehealth-anonymity-content-strategy-conversion",
+      author: "By Creare’s Team",
+    },
+    {
+      image: "/assets/log-main.jpg",
+      date: "23 May 2026",
+      title: "The Strategic Advantage of Sequencing: Focus, Trust, and Scale",
+      excerpt: "Most startups fail because they try to skip foundational steps. Learn why mapping your progression via structural sequencing matters.",
+      slug: "startup-sequencing-focus-trust-scale",
+      author: "By Creare’s Team",
+    },
   ];
 
   return (
