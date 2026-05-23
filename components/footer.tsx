@@ -7,8 +7,10 @@ import { FaEnvelope } from "react-icons/fa";
 import { motion, useInView, Variants } from "framer-motion";
 import { useRef, useState } from "react";
 
+// Create an animated wrapper around Next.js Link component for type safety
+const MotionLink = motion(Link);
+
 export default function Footer() {
-  // Changed from HTMLElement to HTMLDivElement to match <motion.div>
   const footerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(footerRef, { once: true, amount: 0.15 });
   const [email, setEmail] = useState("");
@@ -121,15 +123,14 @@ export default function Footer() {
                   { href: "/contact-us", label: "Contact Us" },
                 ].map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} passHref legacyBehavior>
-                      <motion.a
-                        className="inline-block text-sm text-[#9A9FA0] transition-colors cursor-pointer"
-                        variants={linkVariants}
-                        whileHover="hover"
-                      >
-                        {link.label}
-                      </motion.a>
-                    </Link>
+                    <MotionLink
+                      href={link.href}
+                      className="inline-block text-sm text-[#9A9FA0] transition-colors cursor-pointer"
+                      variants={linkVariants}
+                      whileHover="hover"
+                    >
+                      {link.label}
+                    </MotionLink>
                   </li>
                 ))}
               </ul>
@@ -147,15 +148,14 @@ export default function Footer() {
                   { href: "/service", label: "Growth Frameworks" },
                 ].map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} passHref legacyBehavior>
-                      <motion.a
-                        className="inline-block text-sm text-[#9A9FA0] transition-colors cursor-pointer"
-                        variants={linkVariants}
-                        whileHover="hover"
-                      >
-                        {link.label}
-                      </motion.a>
-                    </Link>
+                    <MotionLink
+                      href={link.href}
+                      className="inline-block text-sm text-[#9A9FA0] transition-colors cursor-pointer"
+                      variants={linkVariants}
+                      whileHover="hover"
+                    >
+                      {link.label}
+                    </MotionLink>
                   </li>
                 ))}
               </ul>

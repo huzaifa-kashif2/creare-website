@@ -16,6 +16,9 @@ interface ExpertiseCardProps {
   image: string;
 }
 
+// Create an animated wrapper around the Next.js Link component for type safety
+const MotionLink = motion(Link);
+
 export default function ExpertiseCard({ icon, title, description, features, image }: ExpertiseCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.3 });
@@ -66,7 +69,13 @@ export default function ExpertiseCard({ icon, title, description, features, imag
     },
   };
 
-  const buttonVariants = {
+  const buttonVariants: Variants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, delay: 0.6 }
+    },
     hover: {
       scale: 1.1,
       backgroundColor: "#FFC516",
@@ -157,20 +166,18 @@ export default function ExpertiseCard({ icon, title, description, features, imag
           </div>
 
           {/* Contextual Link Action Navigation Control Box */}
-          <Link href="/service" passHref legacyBehavior>
-            <motion.a
-              className="absolute left-4 md:-left-9 top-1/2 -translate-y-1/2 hidden md:flex w-16 h-16 items-center justify-center cursor-pointer rounded-full bg-white shadow-2xl z-20 border border-gray-100"
-              aria-label={`Navigate details dashboard for ${title}`}
-              variants={buttonVariants}
-              whileHover="hover"
-              whileTap="tap"
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <FiArrowUpRight className="h-6 w-6 text-[#041424]" />
-            </motion.a>
-          </Link>
+          <MotionLink
+            href="/service"
+            className="absolute left-4 md:-left-9 top-1/2 -translate-y-1/2 hidden md:flex w-16 h-16 items-center justify-center cursor-pointer rounded-full bg-white shadow-2xl z-20 border border-gray-100"
+            aria-label={`Maps details dashboard for ${title}`}
+            variants={buttonVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            whileHover="hover"
+            whileTap="tap"
+          >
+            <FiArrowUpRight className="h-6 w-6 text-[#041424]" />
+          </MotionLink>
         </motion.div>
 
       </div>

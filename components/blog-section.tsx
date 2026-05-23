@@ -88,7 +88,7 @@ export default function BlogSection() {
   return (
     <section className="bg-[#041424] text-white pt-12 pb-20 sidePadding overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Animated Section Header Layout */}
         <motion.div
           ref={headerRef}
@@ -109,7 +109,7 @@ export default function BlogSection() {
                 Blogs &amp; Articles
               </span>
             </motion.div>
-            
+
             <motion.h2
               className="text-3xl md:text-4xl font-medium text-white max-w-2xl leading-tight"
               initial={{ opacity: 0, x: -20 }}
@@ -154,7 +154,7 @@ export default function BlogSection() {
             />
           ))}
         </motion.div>
-        
+
       </div>
     </section>
   );
@@ -207,10 +207,11 @@ export function BlogCard({ image, date, author, title, slug }: BlogCardProps) {
           {title}
         </h3>
 
-        <Link href={`/blog/${slug}`} passHref legacyBehavior>
-          <a className="inline-block text-xs font-bold tracking-wide uppercase text-[#FFC516] group-hover:text-[#041424] underline underline-offset-4 decoration-2 transition-colors">
-            Read More
-          </a>
+        <Link
+          href={`/insights-blogs/${slug}`}
+          className="inline-block text-xs font-bold tracking-wide uppercase text-[#FFC516] group-hover:text-[#041424] underline underline-offset-4 decoration-2 transition-colors"
+        >
+          Read More
         </Link>
       </div>
     </motion.div>

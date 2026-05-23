@@ -4,7 +4,6 @@ import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaCircle } from "react-icons/fa";
-// 1. Imported 'Variants' type from framer-motion
 import { motion, useInView, animate, Variants } from "framer-motion";
 
 interface CounterProps {
@@ -49,6 +48,9 @@ export function Counter({
   );
 }
 
+// 1. Create an animated version of the Next.js Link component to ensure absolute type-safety
+const MotionLink = motion(Link);
+
 export default function AboutSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
@@ -59,7 +61,6 @@ export default function AboutSection() {
   const circlesRef = useRef<HTMLDivElement>(null);
   const circlesInView = useInView(circlesRef, { once: true, amount: 0.3 });
 
-  // 2. Explicitly typed with 'Variants' to satisfy the strict ease configuration type
   const circleVariants: Variants = {
     hidden: { opacity: 0, scale: 0.85 },
     visible: {
@@ -106,15 +107,15 @@ export default function AboutSection() {
               </p>
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                <Link href="/contact-us" passHref legacyBehavior>
-                  <motion.a
-                    className="bg-[#FFC516] hover:bg-yellow-500 text-[#09141E] font-medium px-6 py-2.5 rounded-md inline-block tracking-wide transition-colors"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    Contact Us
-                  </motion.a>
-                </Link>
+                {/* 2. Type-safe animation link without invalid custom props */}
+                <MotionLink 
+                  href="/contact-us"
+                  className="bg-[#FFC516] hover:bg-yellow-500 text-[#09141E] font-medium px-6 py-2.5 rounded-md inline-block tracking-wide transition-colors cursor-pointer"
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Contact Us
+                </MotionLink>
 
                 <div className="flex items-center gap-3">
                   <div ref={clientsRef} className="flex items-center">
@@ -134,7 +135,7 @@ export default function AboutSection() {
                             fill
                             sizes="40px"
                             className="object-cover"
-                            />
+                          />
                         </motion.div>
                       ))}
                     </div>
