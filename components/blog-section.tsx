@@ -24,33 +24,7 @@ export default function BlogSection() {
   const gridInView = useInView(gridRef, { once: true, amount: 0.1 });
 
   const blogPosts: BlogPost[] = [
-    {
-      image: "/assets/blog-featured.jpg",
-      date: "29 April 2024",
-      title: "Estate Planning Essentials: Protecting Your Legacy",
-      excerpt:
-        "Venenatis aliquet odio orci viverra quisque ultricies nec. Mollis dolor diam vitae est varius magna.",
-      slug: "estate-planning-essentials",
-      author: "By Creare’s Team",
-    },
-    {
-      image: "/assets/log-main.jpg",
-      date: "29 April 2024",
-      title: "The Impact Of Inflation on Savings and Investments",
-      excerpt:
-        "Venenatis aliquet odio orci viverra quisque ultricies nec. Mollis dolor diam vitae est varius magna.",
-      slug: "inflation-impact-savings-investments",
-      author: "By Creare’s Team",
-    },
-    {
-      image: "/assets/blog-featured.jpg",
-      date: "29 April 2024",
-      title: "Portfolio Diversification Strategy in Volatile Markets",
-      excerpt:
-        "Venenatis aliquet odio orci viverra quisque ultricies nec. Mollis dolor diam vitae est varius magna.",
-      slug: "diversification-investment-portfolios",
-      author: "By Creare’s Team",
-    },
+    
     {
       image: "/assets/blog-featured.jpg",
       date: "23 May 2026",
@@ -65,22 +39,6 @@ export default function BlogSection() {
       title: "Mistake Analysis: Why Chasing Features Instead of Focus Almost Shuts Down Growth",
       excerpt: "Amassing 250,000 daily users means nothing without a clear monetization structure. Discover why growth without a business model fails.",
       slug: "growth-without-revenue-business-model-mistakes",
-      author: "By Creare’s Team",
-    },
-    {
-      image: "/assets/blog-featured.jpg",
-      date: "23 May 2026",
-      title: "What Actually Worked: Designing Systems for Trust, Telehealth, and Anonymity",
-      excerpt: "How tailoring content built deep market trust and introducing seamless anonymous telehealth monetization drove rapid regional adoption.",
-      slug: "telehealth-anonymity-content-strategy-conversion",
-      author: "By Creare’s Team",
-    },
-    {
-      image: "/assets/log-main.jpg",
-      date: "23 May 2026",
-      title: "The Strategic Advantage of Sequencing: Focus, Trust, and Scale",
-      excerpt: "Most startups fail because they try to skip foundational steps. Learn why mapping your progression via structural sequencing matters.",
-      slug: "startup-sequencing-focus-trust-scale",
       author: "By Creare’s Team",
     },
   ];
@@ -159,7 +117,6 @@ export default function BlogSection() {
     </section>
   );
 }
-
 interface BlogCardProps {
   image: string;
   date: string;
@@ -170,8 +127,10 @@ interface BlogCardProps {
 
 export function BlogCard({ image, date, author, title, slug }: BlogCardProps) {
   return (
+    /* FIX 3: Added a dynamic bottom margin matching the overlay height (mb-[140px] md:mb-[120px]).
+       This guarantees the card takes up physical space layout-wise and protects content from cropping. */
     <motion.div
-      className="relative w-full flex flex-col"
+      className="relative w-full flex flex-col mb-[140px] md:mb-[120px]"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -203,7 +162,8 @@ export function BlogCard({ image, date, author, title, slug }: BlogCardProps) {
           </div>
         </div>
 
-        <h3 className="text-base font-semibold text-gray-900 group-hover:text-[#041424] mb-4 line-clamp-2 leading-snug min-h-[3rem]">
+        {/* FIX 4: Changed text configuration to min-h-max to prevent arbitrary heights from cropping dynamic strings */}
+        <h3 className="text-base font-semibold text-gray-900 group-hover:text-[#041424] mb-4 line-clamp-3 leading-snug min-h-max">
           {title}
         </h3>
 
